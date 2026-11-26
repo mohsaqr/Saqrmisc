@@ -37,7 +37,8 @@ keywords_merge(
   by = c("merge", "edit"),
   columns = "DE",
   replace = NULL,
-  output = c("minimal", "all")
+  output = c("minimal", "all"),
+  merge_column = "merge"
 )
 ```
 
@@ -62,6 +63,15 @@ keywords_merge(
 
   As in \[keywords_clean()\].
 
+- merge_column:
+
+  With \`by = "merge"\`, the column holding the \`yes\`/\`no\` answers.
+  Default \`"merge"\`. Name another when a sheet carries several sets of
+  answers, such as \`"merge_KB"\`, or several in order of precedence,
+  such as \`c("merge_KB", "merge_LLM")\`: on each row the first column
+  with an answer decides, and a later column is read only where the
+  earlier ones are empty. Not read with \`by = "edit"\`.
+
 ## Value
 
 \`data\`, same class, rows and columns, with the keyword columns
@@ -72,10 +82,11 @@ rows applied from the sheet.
 ## Errors
 
 Raises \`saqrmisc_bad_input\` for a missing sheet; with \`by =
-"merge"\`, one without \`name\`, \`merge\` and \`keyword_backup\` (or
-\`keyword\`), or a \`merge\` other than empty, \`yes\` or \`no\`; with
-\`by = "edit"\`, one without \`keyword\` and \`keyword_backup\`; and the
-errors of \[keywords_clean()\].
+"merge"\`, one without \`name\`, every \`merge_column\` and
+\`keyword_backup\` (or \`keyword\`), or answers other than empty,
+\`yes\` or \`no\`, or a \`merge_column\` that is not distinct column
+names; with \`by = "edit"\`, one without \`keyword\` and
+\`keyword_backup\`; and the errors of \[keywords_clean()\].
 
 ## See also
 
@@ -91,13 +102,13 @@ papers <- data.frame(
 )
 sheet <- tempfile(fileext = ".csv")
 cleaned <- keywords_clean(papers, level = "all", decisions = sheet, min_papers = 1)
-#> file1ff65cc62f29.csv: 3 groups and single keywords, 1 confirmed merges and 2 to check, keywords in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then keywords_merge(data, decisions = "file1ff65cc62f29.csv"). A prompt for a model is in file1ff65cc62f29_prompt.txt.
+#> file21ed594bb757.csv: 3 groups and single keywords, 1 confirmed merges and 2 to check, keywords in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then keywords_merge(data, decisions = "file21ed594bb757.csv"). A prompt for a model is in file21ed594bb757_prompt.txt.
 checked <- utils::read.csv(sheet)
 checked$merge <- ifelse(checked$keyword == "NLP", "yes", "no")
 utils::write.csv(checked, sheet, row.names = FALSE)
 keywords_merge(papers, decisions = sheet)
 #> keywords: DE: 6 written forms became 5 keywords; 3 papers changed
-#> keywords_merge: from file1ff65cc62f29.csv, 1 keyword(s) marked yes merged into their name, 2 marked no kept apart
+#> keywords_merge: from file21ed594bb757.csv, 1 keyword(s) marked yes merged into their name, 2 marked no kept apart
 #>                  TI                                                   DE
 #> 1 Chatbots in class                 CHATBOT; NATURAL LANGUAGE PROCESSING
 #> 2    Bots that talk               CHAT-BOTS; NATURAL LANGUAGE PROCESSING
@@ -111,10 +122,30 @@ edited$keyword[edited$keyword == "NLP"] <- "NATURAL LANGUAGE PROCESSING"
 utils::write.csv(edited, sheet, row.names = FALSE)
 keywords_merge(papers, decisions = sheet, by = "edit")
 #> keywords: DE: 6 written forms became 4 keywords; 3 papers changed
-#> keywords_merge: from file1ff65cc62f29.csv, 1 edited keyword(s) applied, 0 to a spelling not in the data
+#> keywords_merge: from file21ed594bb757.csv, 1 edited keyword(s) applied, 0 to a spelling not in the data
 #>                  TI                                                   DE
 #> 1 Chatbots in class                 CHATBOT; NATURAL LANGUAGE PROCESSING
 #> 2    Bots that talk                 CHATBOT; NATURAL LANGUAGE PROCESSING
+#> 3  Fairness at work                                INTERPERSONAL JUSTICE
+#> 4     Unfair bosses INTERPERSONAL INJUSTICE; NATURAL LANGUAGE PROCESSING
+
+# A sheet with the answers of several reviewers: name the column to apply,
+# or several, the one that decides first.
+reviewed <- transform(checked, merge_KB = merge, merge_LLM = "no", merge = NULL)
+keywords_merge(papers, decisions = reviewed, merge_column = "merge_KB")
+#> keywords: DE: 6 written forms became 5 keywords; 3 papers changed
+#> keywords_merge: from the decisions data frame, 1 keyword(s) marked yes merged into their name, 2 marked no kept apart
+#>                  TI                                                   DE
+#> 1 Chatbots in class                 CHATBOT; NATURAL LANGUAGE PROCESSING
+#> 2    Bots that talk               CHAT-BOTS; NATURAL LANGUAGE PROCESSING
+#> 3  Fairness at work                                INTERPERSONAL JUSTICE
+#> 4     Unfair bosses INTERPERSONAL INJUSTICE; NATURAL LANGUAGE PROCESSING
+keywords_merge(papers, decisions = reviewed, merge_column = c("merge_KB", "merge_LLM"))
+#> keywords: DE: 6 written forms became 5 keywords; 3 papers changed
+#> keywords_merge: from the decisions data frame, 1 keyword(s) marked yes merged into their name, 2 marked no kept apart
+#>                  TI                                                   DE
+#> 1 Chatbots in class                 CHATBOT; NATURAL LANGUAGE PROCESSING
+#> 2    Bots that talk               CHAT-BOTS; NATURAL LANGUAGE PROCESSING
 #> 3  Fairness at work                                INTERPERSONAL JUSTICE
 #> 4     Unfair bosses INTERPERSONAL INJUSTICE; NATURAL LANGUAGE PROCESSING
 ```

@@ -40,13 +40,11 @@ The `runThis.R` script will perform the following actions: 1. Install
 the `devtools` and `roxygen2` packages if they are not already present.
 2. Use `roxygen2` to generate the official package documentation from
 the comments in your R scripts and update the `NAMESPACE` file. 3. Run
-[`devtools::check()`](https://devtools.r-lib.org/reference/check.html)
-to perform a thorough check of the package, looking for any errors,
-warnings, or notes. It is important to review the output of this step.
-4. Use
-[`devtools::build()`](https://devtools.r-lib.org/reference/build.html)
-to compile the package into a `.tar.gz` file, which will be located in
-the parent directory (`C:/Users/USER/Documents/GitHub/`).
+`devtools::check()` to perform a thorough check of the package, looking
+for any errors, warnings, or notes. It is important to review the output
+of this step. 4. Use `devtools::build()` to compile the package into a
+`.tar.gz` file, which will be located in the parent directory
+(`C:/Users/USER/Documents/GitHub/`).
 
 This `.tar.gz` file is the distributable version of your package that
 can be shared and installed by others.

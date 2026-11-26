@@ -33,7 +33,8 @@ institutions_merge(
   openalex = TRUE,
   cache = .in_default_cache(),
   mailto = NULL,
-  output = c("minimal", "all")
+  output = c("minimal", "all"),
+  merge_column = "merge"
 )
 ```
 
@@ -57,6 +58,14 @@ institutions_merge(
 
   As in \[institutions_clean()\].
 
+- merge_column:
+
+  With \`by = "merge"\`, the column holding the \`yes\`/\`no\` answers.
+  Default \`"merge"\`. Name another when a sheet carries several sets of
+  answers, or several in order of precedence, such as \`c("merge_KB",
+  "merge_LLM")\`: on each row the first column with an answer decides.
+  Not read with \`by = "edit"\`.
+
 ## Value
 
 \`data\`, same class and rows, with \`AU_UN\` written as by
@@ -66,11 +75,11 @@ message counts the rows applied from the sheet.
 ## Errors
 
 Raises \`saqrmisc_bad_input\` for a missing sheet; with \`by =
-"merge"\`, one without \`name\`, \`status\`, \`merge\` and
-\`institution_backup\` (or \`institution\`), or a \`merge\` other than
-empty, \`yes\` or \`no\`; with \`by = "edit"\`, one without
-\`institution\` and \`institution_backup\`; and the errors of
-\[institutions_clean()\].
+"merge"\`, one without \`name\`, \`status\`, every \`merge_column\` and
+\`institution_backup\` (or \`institution\`), or answers other than
+empty, \`yes\` or \`no\`, or a \`merge_column\` that is not distinct
+column names; with \`by = "edit"\`, one without \`institution\` and
+\`institution_backup\`; and the errors of \[institutions_clean()\].
 
 ## See also
 
@@ -87,12 +96,12 @@ papers <- data.frame(
 sheet <- tempfile(fileext = ".csv")
 unchanged <- institutions_clean(papers, level = "all", decisions = sheet, min_papers = 1,
                                 openalex = FALSE)
-#> file1ff63fc1886b.csv: 3 groups and single institutions, 0 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file1ff63fc1886b.csv"). A prompt for a model is in file1ff63fc1886b_prompt.txt.
+#> file21ed698c0f62.csv: 3 groups and single institutions, 0 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file21ed698c0f62.csv"). A prompt for a model is in file21ed698c0f62_prompt.txt.
 checked <- utils::read.csv(sheet)
 checked$merge <- ifelse(checked$institution == "TURKU UNIVERSITY", "yes", "no")
 utils::write.csv(checked, sheet, row.names = FALSE)
 institutions_merge(papers, decisions = sheet, openalex = FALSE)
-#> institutions_merge: from file1ff63fc1886b.csv, 0 merge(s) applied, 0 confirmed merge(s) undone
+#> institutions_merge: from file21ed698c0f62.csv, 0 merge(s) applied, 0 confirmed merge(s) undone
 #> institutions: 3 institutions in 4 of 4 papers; links by OpenAlex ID 0, by an address OpenAlex linked 0, by OpenAlex name 0, from address text 4, by your table or sheet 0
 #>     DI                           C1               AU_UN
 #> 1 <NA> UNIVERSITY OF TURKU, FINLAND UNIVERSITY OF TURKU

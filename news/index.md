@@ -1,5 +1,16 @@
 # Changelog
 
+## Saqrmisc 0.9.20
+
+- [`keywords_merge()`](https://pak.dynasite.org/Saqrmisc/reference/keywords_merge.md)
+  and
+  [`institutions_merge()`](https://pak.dynasite.org/Saqrmisc/reference/institutions_merge.md)
+  gain `merge_column` (default `"merge"`): the column of `yes`/`no`
+  answers to apply, for a sheet that carries several, such as
+  `merge_column = "merge_KB"`. Several columns are read in order of
+  precedence: with `merge_column = c("merge_KB", "merge_LLM")` the first
+  column with an answer decides each row.
+
 ## Saqrmisc 0.9.18
 
 ### `institutions_clean()` redesigned (breaking), new `institutions_merge()`

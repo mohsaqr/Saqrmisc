@@ -39,7 +39,7 @@ Pass the same arguments as to [institutions_clean()]."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">Saqrmisc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -103,7 +103,8 @@ the cache), then the sheet, read one of two ways:</p>
 <span>  openalex <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  cache <span class="op">=</span> <span class="fu">.in_default_cache</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  mailto <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"minimal"</span>, <span class="st">"all"</span><span class="op">)</span></span>
+<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"minimal"</span>, <span class="st">"all"</span><span class="op">)</span>,</span>
+<span>  merge_column <span class="op">=</span> <span class="st">"merge"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -129,6 +130,14 @@ edits of `institution` against `institution_backup`.</p></dd>
 <dd><p>As in
 [institutions_clean()].</p></dd>
 
+
+<dt id="arg-merge-column">merge_column<a class="anchor" aria-label="anchor" href="#arg-merge-column"></a></dt>
+<dd><p>With `by = "merge"`, the column holding the `yes`/`no`
+answers. Default `"merge"`. Name another when a sheet carries several
+sets of answers, or several in order of precedence, such as
+`c("merge_KB", "merge_LLM")`: on each row the first column with an
+answer decides. Not read with `by = "edit"`.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -141,8 +150,9 @@ edits of `institution` against `institution_backup`.</p></dd>
 
 
 <p>Raises `saqrmisc_bad_input` for a missing sheet; with `by = "merge"`, one
-without `name`, `status`, `merge` and `institution_backup` (or
-`institution`), or a `merge` other than empty, `yes` or `no`; with
+without `name`, `status`, every `merge_column` and `institution_backup` (or
+`institution`), or answers other than empty, `yes` or `no`, or a
+`merge_column` that is not distinct column names; with
 `by = "edit"`, one without `institution` and `institution_backup`; and
 the errors of [institutions_clean()].</p>
     </div>
@@ -161,12 +171,12 @@ the errors of [institutions_clean()].</p>
 <span class="r-in"><span><span class="va">sheet</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".csv"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">unchanged</span> <span class="op">&lt;-</span> <span class="fu"><a href="institutions_clean.html">institutions_clean</a></span><span class="op">(</span><span class="va">papers</span>, level <span class="op">=</span> <span class="st">"all"</span>, decisions <span class="op">=</span> <span class="va">sheet</span>, min_papers <span class="op">=</span> <span class="fl">1</span>,</span></span>
 <span class="r-in"><span>                                openalex <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> file1ff63fc1886b.csv: 3 groups and single institutions, 0 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file1ff63fc1886b.csv"). A prompt for a model is in file1ff63fc1886b_prompt.txt.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> file21ed698c0f62.csv: 3 groups and single institutions, 0 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file21ed698c0f62.csv"). A prompt for a model is in file21ed698c0f62_prompt.txt.</span>
 <span class="r-in"><span><span class="va">checked</span> <span class="op">&lt;-</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">sheet</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">checked</span><span class="op">$</span><span class="va">merge</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">checked</span><span class="op">$</span><span class="va">institution</span> <span class="op">==</span> <span class="st">"TURKU UNIVERSITY"</span>, <span class="st">"yes"</span>, <span class="st">"no"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.csv</a></span><span class="op">(</span><span class="va">checked</span>, <span class="va">sheet</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">institutions_merge</span><span class="op">(</span><span class="va">papers</span>, decisions <span class="op">=</span> <span class="va">sheet</span>, openalex <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> institutions_merge: from file1ff63fc1886b.csv, 0 merge(s) applied, 0 confirmed merge(s) undone</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> institutions_merge: from file21ed698c0f62.csv, 0 merge(s) applied, 0 confirmed merge(s) undone</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> institutions: 3 institutions in 4 of 4 papers; links by OpenAlex ID 0, by an address OpenAlex linked 0, by OpenAlex name 0, from address text 4, by your table or sheet 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     DI                           C1               AU_UN</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 &lt;NA&gt; UNIVERSITY OF TURKU, FINLAND UNIVERSITY OF TURKU</span>
