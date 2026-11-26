@@ -14,7 +14,8 @@ institutions_merge(
   openalex = TRUE,
   cache = .in_default_cache(),
   mailto = NULL,
-  output = c("minimal", "all")
+  output = c("minimal", "all"),
+  merge_column = "merge"
 )
 }
 \arguments{
@@ -28,6 +29,12 @@ edits of `institution` against `institution_backup`.}
 
 \item{affiliations, doi, replace, openalex, cache, mailto, output}{As in
 [institutions_clean()].}
+
+\item{merge_column}{With `by = "merge"`, the column holding the `yes`/`no`
+answers. Default `"merge"`. Name another when a sheet carries several
+sets of answers, or several in order of precedence, such as
+`c("merge_KB", "merge_LLM")`: on each row the first column with an
+answer decides. Not read with `by = "edit"`.}
 }
 \value{
 `data`, same class and rows, with `AU_UN` written as by
@@ -58,8 +65,9 @@ Pass the same arguments as to [institutions_clean()].
 \section{Errors}{
 
 Raises `saqrmisc_bad_input` for a missing sheet; with `by = "merge"`, one
-without `name`, `status`, `merge` and `institution_backup` (or
-`institution`), or a `merge` other than empty, `yes` or `no`; with
+without `name`, `status`, every `merge_column` and `institution_backup` (or
+`institution`), or answers other than empty, `yes` or `no`, or a
+`merge_column` that is not distinct column names; with
 `by = "edit"`, one without `institution` and `institution_backup`; and
 the errors of [institutions_clean()].
 }

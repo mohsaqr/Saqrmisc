@@ -10,7 +10,8 @@ keywords_merge(
   by = c("merge", "edit"),
   columns = "DE",
   replace = NULL,
-  output = c("minimal", "all")
+  output = c("minimal", "all"),
+  merge_column = "merge"
 )
 }
 \arguments{
@@ -24,6 +25,13 @@ keywords_merge(
 edits of `keyword` against `keyword_backup`. See above.}
 
 \item{columns, replace, output}{As in [keywords_clean()].}
+
+\item{merge_column}{With `by = "merge"`, the column holding the `yes`/`no`
+answers. Default `"merge"`. Name another when a sheet carries several
+sets of answers, such as `"merge_KB"`, or several in order of precedence,
+such as `c("merge_KB", "merge_LLM")`: on each row the first column with
+an answer decides, and a later column is read only where the earlier
+ones are empty. Not read with `by = "edit"`.}
 }
 \value{
 `data`, same class, rows and columns, with the keyword columns
@@ -62,9 +70,10 @@ else gives the same result).
 \section{Errors}{
 
 Raises `saqrmisc_bad_input` for a missing sheet; with `by = "merge"`, one
-without `name`, `merge` and `keyword_backup` (or `keyword`), or a
-`merge` other than empty, `yes` or `no`; with `by = "edit"`, one without
-`keyword` and `keyword_backup`; and the errors of [keywords_clean()].
+without `name`, every `merge_column` and `keyword_backup` (or `keyword`), or
+answers other than empty, `yes` or `no`, or a `merge_column` that is not
+distinct column names; with `by = "edit"`, one without `keyword` and
+`keyword_backup`; and the errors of [keywords_clean()].
 }
 
 \examples{
@@ -86,6 +95,12 @@ edited <- utils::read.csv(sheet)
 edited$keyword[edited$keyword == "NLP"] <- "NATURAL LANGUAGE PROCESSING"
 utils::write.csv(edited, sheet, row.names = FALSE)
 keywords_merge(papers, decisions = sheet, by = "edit")
+
+# A sheet with the answers of several reviewers: name the column to apply,
+# or several, the one that decides first.
+reviewed <- transform(checked, merge_KB = merge, merge_LLM = "no", merge = NULL)
+keywords_merge(papers, decisions = reviewed, merge_column = "merge_KB")
+keywords_merge(papers, decisions = reviewed, merge_column = c("merge_KB", "merge_LLM"))
 }
 \seealso{
 [keywords_clean()]

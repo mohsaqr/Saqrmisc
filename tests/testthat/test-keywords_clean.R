@@ -347,6 +347,61 @@ test_that("keywords_merge takes the sheet as a data frame and does not need stat
   expect_error(keywords_merge(papers, decisions = list(a = 1)), class = "saqrmisc_bad_input")
 })
 
+test_that("merge_column names the column of answers", {
+  sheet <- tempfile(fileext = ".csv")
+  papers <- decision_papers()
+  kc(papers, columns = c("DE", "ID"), level = "all", decisions = sheet, min_papers = 1)
+  checked <- write_checked(sheet, c(NLP = "yes", "INTERPERSONAL INJUSTICE" = "no", "SELF-ESTEEM" = "no"))
+  expected <- suppressMessages(keywords_merge(papers, decisions = checked, columns = c("DE", "ID")))
+  # Two reviewers in one sheet, no column called merge.
+  two <- transform(checked, merge_KB = merge, merge_LLM = ifelse(is.na(merge), NA, "no"), merge = NULL)
+  by_kb <- suppressMessages(keywords_merge(papers, decisions = two, columns = c("DE", "ID"), merge_column = "merge_KB"))
+  expect_identical(by_kb, expected)
+  by_llm <- suppressMessages(keywords_merge(papers, decisions = two, columns = c("DE", "ID"), merge_column = "merge_LLM"))
+  expect_identical(by_llm$DE[2], "CHATBOT; NLP")
+  # Invariant: the default is the column merge, and other answer columns are not read.
+  both <- transform(checked, merge_other = "yes")
+  expect_identical(suppressMessages(keywords_merge(papers, decisions = both, columns = c("DE", "ID"))), expected)
+  expect_error(keywords_merge(papers, decisions = two), class = "saqrmisc_bad_input")
+  expect_error(keywords_merge(papers, decisions = two, merge_column = "merge_XX"), class = "saqrmisc_bad_input")
+  expect_error(keywords_merge(papers, decisions = two, merge_column = c("merge_KB", "merge_XX")),
+               class = "saqrmisc_bad_input")
+  expect_error(keywords_merge(papers, decisions = two, merge_column = c("merge_KB", "merge_KB")),
+               class = "saqrmisc_bad_input")
+  expect_error(keywords_merge(papers, decisions = two, merge_column = character()), class = "saqrmisc_bad_input")
+  expect_error(keywords_merge(papers, decisions = two, merge_column = NA_character_), class = "saqrmisc_bad_input")
+  expect_error(keywords_merge(papers, decisions = transform(two, merge_KB = "maybe"), merge_column = "merge_KB"),
+               class = "saqrmisc_bad_input")
+})
+
+test_that("of several merge columns the first with an answer decides each row", {
+  sheet <- tempfile(fileext = ".csv")
+  papers <- decision_papers()
+  kc(papers, columns = c("DE", "ID"), level = "all", decisions = sheet, min_papers = 1)
+  checked <- write_checked(sheet, c(NLP = "yes", "INTERPERSONAL INJUSTICE" = "no"))
+  merged <- \(decisions, ...) suppressMessages(keywords_merge(papers, decisions = decisions, columns = c("DE", "ID"), ...))
+  # The human answered NLP and INTERPERSONAL INJUSTICE; the model disagrees on
+  # both and alone answers SELF-ESTEEM (a confirmed merge it undoes).
+  model <- c(NLP = "no", "INTERPERSONAL INJUSTICE" = "yes", "SELF-ESTEEM" = "no")
+  two <- transform(checked, merge_KB = merge, merge_LLM = unname(model[keyword]), merge = NULL)
+  human_first <- merged(two, merge_column = c("merge_KB", "merge_LLM"))
+  expect_identical(human_first$DE[2], "CHATBOT; NATURAL LANGUAGE PROCESSING")
+  expect_identical(human_first$DE[5], "INTERPERSONAL INJUSTICE; NATURAL LANGUAGE PROCESSING")
+  expect_identical(human_first$DE[7], "SELF-ESTEEM")
+  # The same as one column holding the human's answers, then the model's.
+  coalesced <- transform(two, merge = ifelse(is.na(merge_KB), merge_LLM, merge_KB))
+  expect_identical(human_first, merged(coalesced))
+  # The other order gives the model's answers where it has them.
+  model_first <- merged(two, merge_column = c("merge_LLM", "merge_KB"))
+  expect_identical(model_first$DE[2], "CHATBOT; NLP")
+  expect_identical(model_first$DE[5], "INTERPERSONAL JUSTICE; NLP")
+  # A second column with no answers changes nothing.
+  expect_identical(merged(transform(two, merge_LLM = NA), merge_column = c("merge_KB", "merge_LLM")),
+                   merged(two, merge_column = "merge_KB"))
+  expect_error(merged(transform(two, merge_LLM = "maybe"), merge_column = c("merge_KB", "merge_LLM")),
+               class = "saqrmisc_bad_input")
+})
+
 test_that("rows match on keyword_backup", {
   sheet <- tempfile(fileext = ".csv")
   papers <- decision_papers()

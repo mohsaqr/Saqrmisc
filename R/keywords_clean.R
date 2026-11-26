@@ -198,6 +198,12 @@ keywords_clean <- function(data,
 #' @param by `"merge"` (default) reads the `merge` column; `"edit"` reads the
 #'   edits of `keyword` against `keyword_backup`. See above.
 #' @param columns,replace,output As in [keywords_clean()].
+#' @param merge_column With `by = "merge"`, the column holding the `yes`/`no`
+#'   answers. Default `"merge"`. Name another when a sheet carries several
+#'   sets of answers, such as `"merge_KB"`, or several in order of precedence,
+#'   such as `c("merge_KB", "merge_LLM")`: on each row the first column with
+#'   an answer decides, and a later column is read only where the earlier
+#'   ones are empty. Not read with `by = "edit"`.
 #'
 #' @return `data`, same class, rows and columns, with the keyword columns
 #'   rewritten where they change; with `output = "all"`, plus the
@@ -206,9 +212,10 @@ keywords_clean <- function(data,
 #'
 #' @section Errors:
 #' Raises `saqrmisc_bad_input` for a missing sheet; with `by = "merge"`, one
-#' without `name`, `merge` and `keyword_backup` (or `keyword`), or a
-#' `merge` other than empty, `yes` or `no`; with `by = "edit"`, one without
-#' `keyword` and `keyword_backup`; and the errors of [keywords_clean()].
+#' without `name`, every `merge_column` and `keyword_backup` (or `keyword`), or
+#' answers other than empty, `yes` or `no`, or a `merge_column` that is not
+#' distinct column names; with `by = "edit"`, one without `keyword` and
+#' `keyword_backup`; and the errors of [keywords_clean()].
 #'
 #' @seealso [keywords_clean()]
 #' @examples
@@ -230,15 +237,22 @@ keywords_clean <- function(data,
 #' edited$keyword[edited$keyword == "NLP"] <- "NATURAL LANGUAGE PROCESSING"
 #' utils::write.csv(edited, sheet, row.names = FALSE)
 #' keywords_merge(papers, decisions = sheet, by = "edit")
+#'
+#' # A sheet with the answers of several reviewers: name the column to apply,
+#' # or several, the one that decides first.
+#' reviewed <- transform(checked, merge_KB = merge, merge_LLM = "no", merge = NULL)
+#' keywords_merge(papers, decisions = reviewed, merge_column = "merge_KB")
+#' keywords_merge(papers, decisions = reviewed, merge_column = c("merge_KB", "merge_LLM"))
 #' @export
 keywords_merge <- function(data, decisions, by = c("merge", "edit"), columns = "DE", replace = NULL,
-                           output = c("minimal", "all")) {
+                           output = c("minimal", "all"), merge_column = "merge") {
   by <- match.arg(by)
   output <- match.arg(output)
   .kw_check_columns(data, columns)
   given <- .kw_decisions(decisions, "keywords_clean")
   source_name <- given$name
-  sheet <- if (by == "merge") .kw_read_sheet(given$table) else .kw_read_edits(given$table)
+  sheet <- if (by == "merge") .kw_read_sheet(given$table, merge_column = merge_column) else
+    .kw_read_edits(given$table)
   maps <- c(.kw_replacements(replace), if (length(sheet$moved) > 0L) list(sheet$moved))
   run <- .kw_run(data, columns, maps, sheet$merge, sheet$apart, output)
   if (by == "merge") {
@@ -611,27 +625,38 @@ keywords_merge <- function(data, decisions, by = c("merge", "edit"), columns = "
   list(table = .kw_read_table(decisions, argument = "decisions"), name = basename(decisions))
 }
 
-# A checked sheet as `merge` (keyword -> name, rows marked `yes`) and `apart`
+# A checked sheet as `merge` (keyword -> name, rows marked `yes` in
+# `merge_column`: of several columns, the first with an answer on the row) and `apart`
 # (keywords marked `no`, which keep their own spelling). `status` is not read:
 # `yes` on a row cleaning already merged changes nothing, and `no` on a row it
 # never merged changes nothing, so `merge`, `keyword` and `name` say it all.
 # A tool that overwrites `status` (an LLM run log) therefore loses nothing.
 # Institutions need `status` (`by_status = TRUE`): there `no` also undoes an
 # OpenAlex match, so only `confirmed` rows may be held apart.
-.kw_read_sheet <- function(sheet, term = "keyword", by_status = FALSE) {
+.kw_read_sheet <- function(sheet, term = "keyword", by_status = FALSE, merge_column = "merge") {
+  if (!(is.character(merge_column) && length(merge_column) >= 1L && !anyNA(merge_column) &&
+        all(nzchar(merge_column)) && !anyDuplicated(merge_column))) {
+    .bad_input("`merge_column` must name one or more columns of the sheet, such as \"merge\", the one that decides first")
+  }
   backup <- paste0(term, "_backup")
   matched_on <- if (backup %in% names(sheet)) backup else term
-  absent <- setdiff(c("name", "merge", matched_on, if (by_status) "status"), names(sheet))
+  absent <- setdiff(c("name", merge_column, matched_on, if (by_status) "status"), names(sheet))
   if (length(absent) > 0L) {
     .bad_input(sprintf("the sheet has no column(s) %s; use the sheet that level = \"all\" wrote",
                        paste(absent, collapse = ", ")))
   }
-  answer <- tolower(trimws(as.character(sheet$merge)))
-  answer[is.na(answer)] <- ""
-  odd <- setdiff(answer, c("", "yes", "no"))
-  if (length(odd) > 0L) {
-    .bad_input(sprintf("`merge` must be empty, yes or no, not %s", paste(sprintf("\"%s\"", odd), collapse = ", ")))
-  }
+  answers <- lapply(merge_column, \(column) {
+    given <- tolower(trimws(as.character(sheet[[column]])))
+    given[is.na(given)] <- ""
+    odd <- setdiff(given, c("", "yes", "no"))
+    if (length(odd) > 0L) {
+      .bad_input(sprintf("`%s` must be empty, yes or no, not %s", column,
+                         paste(sprintf("\"%s\"", odd), collapse = ", ")))
+    }
+    given
+  })
+  # Row by row, the first column with an answer decides.
+  answer <- Reduce(\(first, later) ifelse(nzchar(first), first, later), answers)
   keyword <- as.character(sheet[[matched_on]])
   name <- as.character(sheet$name)
   # Rows without both (a prompt pasted under the table) carry no decision.

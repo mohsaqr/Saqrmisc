@@ -194,6 +194,11 @@ test_that("institutions_merge applies yes, and undoes a confirmed match marked n
   expect_identical(out$AU_UN[3], "UNIVERSITT GTTINGEN")
   expect_identical(out$AU_UN_ID[3], "NA")
   expect_message(institutions_merge(papers, decisions = sheet, cache = NULL), "1 merge\\(s\\) applied, 1 confirmed")
+  # The answers under another column name give the same result.
+  renamed <- transform(checked, merge_KB = merge, merge = NULL)
+  expect_identical(suppressMessages(institutions_merge(papers, decisions = renamed, cache = NULL, output = "all",
+                                                       merge_column = "merge_KB")), out)
+  expect_error(institutions_merge(papers, decisions = renamed, cache = NULL), class = "saqrmisc_bad_input")
 })
 
 test_that("institutions_merge(by = 'edit') applies edited names, never to identified institutions", {

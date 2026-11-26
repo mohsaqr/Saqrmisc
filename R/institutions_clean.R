@@ -184,6 +184,11 @@ institutions_clean <- function(data,
 #'   edits of `institution` against `institution_backup`.
 #' @param affiliations,doi,replace,openalex,cache,mailto,output As in
 #'   [institutions_clean()].
+#' @param merge_column With `by = "merge"`, the column holding the `yes`/`no`
+#'   answers. Default `"merge"`. Name another when a sheet carries several
+#'   sets of answers, or several in order of precedence, such as
+#'   `c("merge_KB", "merge_LLM")`: on each row the first column with an
+#'   answer decides. Not read with `by = "edit"`.
 #'
 #' @return `data`, same class and rows, with `AU_UN` written as by
 #'   [institutions_clean()]; with `output = "all"`, plus its columns. A
@@ -191,8 +196,9 @@ institutions_clean <- function(data,
 #'
 #' @section Errors:
 #' Raises `saqrmisc_bad_input` for a missing sheet; with `by = "merge"`, one
-#' without `name`, `status`, `merge` and `institution_backup` (or
-#' `institution`), or a `merge` other than empty, `yes` or `no`; with
+#' without `name`, `status`, every `merge_column` and `institution_backup` (or
+#' `institution`), or answers other than empty, `yes` or `no`, or a
+#' `merge_column` that is not distinct column names; with
 #' `by = "edit"`, one without `institution` and `institution_backup`; and
 #' the errors of [institutions_clean()].
 #'
@@ -213,12 +219,13 @@ institutions_clean <- function(data,
 #' @export
 institutions_merge <- function(data, decisions, by = c("merge", "edit"), affiliations = "C1", doi = "DI",
                                replace = NULL, openalex = TRUE, cache = .in_default_cache(), mailto = NULL,
-                               output = c("minimal", "all")) {
+                               output = c("minimal", "all"), merge_column = "merge") {
   by <- match.arg(by)
   output <- match.arg(output)
   .in_check(data, affiliations, doi, openalex, cache, mailto)
   given <- .kw_decisions(decisions, "institutions_clean")
-  sheet <- if (by == "merge") .kw_read_sheet(given$table, term = "institution", by_status = TRUE) else
+  sheet <- if (by == "merge") .kw_read_sheet(given$table, term = "institution", by_status = TRUE,
+                                             merge_column = merge_column) else
     .kw_read_edits(given$table, term = "institution")
   maps <- c(.kw_replacements(replace), if (length(sheet$moved) > 0L) list(sheet$moved))
   run <- .in_run(data, affiliations, doi, openalex, cache, mailto, maps, sheet$merge, sheet$apart)
