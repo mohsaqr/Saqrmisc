@@ -81,7 +81,7 @@ it back with [institutions_merge()]."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">Saqrmisc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.20</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -167,7 +167,7 @@ it back with [institutions_merge()].</p>
 <span>  openalex <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  cache <span class="op">=</span> <span class="fu">.in_default_cache</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  mailto <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"minimal"</span>, <span class="st">"all"</span><span class="op">)</span></span>
+<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"minimal"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -233,8 +233,8 @@ reliable). Sent only to OpenAlex, and only when you give it.</p></dd>
 
 
 <dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
-<dd><p>`"minimal"` (default) returns `data` with `AU_UN` written
-and nothing else added. `"all"` also adds `AU_UN_ID` (the OpenAlex IDs
+<dd><p>`"minimal"` returns `data` with `AU_UN` written
+and nothing else added. `"all"` (default) also adds `AU_UN_ID` (the OpenAlex IDs
 of each paper's institutions, `;`-separated, `NA` where none) and, when
 `data` has an `AU_UN` already, `AU_UN_ORIGINAL`.</p></dd>
 
@@ -289,16 +289,16 @@ scholarly works, authors, venues, institutions, and concepts.
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1         DEPARTMENT OF COMPUTING, UNIVERSITY OF TURKU, TURKU, FINLAND</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2 SCHOOL OF EDUCATION, UNIVERSITY OF EASTERN FINLAND, JOENSUU, FINLAND</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3          UNIVERSITY-OF-TURKU, FINLAND; UNIV EASTERN FINLAND, FINLAND</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                       AU_UN</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1                       UNIVERSITY OF TURKU</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2             UNIVERSITY OF EASTERN FINLAND</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 UNIVERSITY OF TURKU; UNIV EASTERN FINLAND</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                       AU_UN AU_UN_ID</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                       UNIVERSITY OF TURKU       NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2             UNIVERSITY OF EASTERN FINLAND       NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 UNIVERSITY OF TURKU; UNIV EASTERN FINLAND   NA; NA</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Every merge to a sheet, for a person or a model to check.</span></span></span>
 <span class="r-in"><span><span class="va">sheet</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".csv"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">unchanged</span> <span class="op">&lt;-</span> <span class="fu">institutions_clean</span><span class="op">(</span><span class="va">papers</span>, level <span class="op">=</span> <span class="st">"all"</span>, decisions <span class="op">=</span> <span class="va">sheet</span>, min_papers <span class="op">=</span> <span class="fl">1</span>,</span></span>
 <span class="r-in"><span>                                openalex <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> file21ed24537a71.csv: 3 groups and single institutions, 1 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file21ed24537a71.csv"). A prompt for a model is in file21ed24537a71_prompt.txt.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> file1e525e9231c4.csv: 3 groups and single institutions, 1 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file1e525e9231c4.csv"). A prompt for a model is in file1e525e9231c4_prompt.txt.</span>
 <span class="r-in"><span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">sheet</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   group                          name                   institution</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1     1           UNIVERSITY OF TURKU           UNIVERSITY-OF-TURKU</span>

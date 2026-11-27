@@ -56,7 +56,7 @@ institutions_clean(
   openalex = TRUE,
   cache = .in_default_cache(),
   mailto = NULL,
-  output = c("minimal", "all")
+  output = c("all", "minimal")
 )
 ```
 
@@ -121,9 +121,9 @@ institutions_clean(
 
 - output:
 
-  \`"minimal"\` (default) returns \`data\` with \`AU_UN\` written and
-  nothing else added. \`"all"\` also adds \`AU_UN_ID\` (the OpenAlex IDs
-  of each paper's institutions, \`;\`-separated, \`NA\` where none) and,
+  \`"minimal"\` returns \`data\` with \`AU_UN\` written and nothing else
+  added. \`"all"\` (default) also adds \`AU_UN_ID\` (the OpenAlex IDs of
+  each paper's institutions, \`;\`-separated, \`NA\` where none) and,
   when \`data\` has an \`AU_UN\` already, \`AU_UN_ORIGINAL\`.
 
 ## Value
@@ -177,16 +177,16 @@ institutions_clean(papers, openalex = FALSE)
 #> 1         DEPARTMENT OF COMPUTING, UNIVERSITY OF TURKU, TURKU, FINLAND
 #> 2 SCHOOL OF EDUCATION, UNIVERSITY OF EASTERN FINLAND, JOENSUU, FINLAND
 #> 3          UNIVERSITY-OF-TURKU, FINLAND; UNIV EASTERN FINLAND, FINLAND
-#>                                       AU_UN
-#> 1                       UNIVERSITY OF TURKU
-#> 2             UNIVERSITY OF EASTERN FINLAND
-#> 3 UNIVERSITY OF TURKU; UNIV EASTERN FINLAND
+#>                                       AU_UN AU_UN_ID
+#> 1                       UNIVERSITY OF TURKU       NA
+#> 2             UNIVERSITY OF EASTERN FINLAND       NA
+#> 3 UNIVERSITY OF TURKU; UNIV EASTERN FINLAND   NA; NA
 
 # Every merge to a sheet, for a person or a model to check.
 sheet <- tempfile(fileext = ".csv")
 unchanged <- institutions_clean(papers, level = "all", decisions = sheet, min_papers = 1,
                                 openalex = FALSE)
-#> file21ed24537a71.csv: 3 groups and single institutions, 1 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file21ed24537a71.csv"). A prompt for a model is in file21ed24537a71_prompt.txt.
+#> file1e525e9231c4.csv: 3 groups and single institutions, 1 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file1e525e9231c4.csv"). A prompt for a model is in file1e525e9231c4_prompt.txt.
 utils::read.csv(sheet)
 #>   group                          name                   institution
 #> 1     1           UNIVERSITY OF TURKU           UNIVERSITY-OF-TURKU

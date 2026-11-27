@@ -530,14 +530,14 @@ record ID (the EID), then by author position.
 authors_clean(data, ids, record_id = "eid", authors = "AU", full_names = "AF",
               year = "PY", level = c("confirmed", "needs_decision"),
               decisions = NULL, doi = "DI", mailto = NULL,
-              output = c("minimal", "all"))
+              output = c("all", "minimal"))
 ```
 
 | Argument | What it does |
 |----|----|
 | `level = "confirmed"` | Default. Only one Scopus ID = one person; no network, a few seconds |
 | `level = "needs_decision"` | The confirmed merges, plus Scopus IDs sharing an ORCID (OpenAlex) once you accept them in `decisions` |
-| `output = "all"` | Adds `AU_ORIGINAL`, `AU_ID` (Scopus IDs in author order) and `check_authors` (`YES` for a paper with an author whose merged spellings look unlike, e.g. `ENDRASS B` / `LUGRIN B`) |
+| `output = "all"` | Default; `"minimal"` adds nothing. Adds `AU_ORIGINAL`, `AU_ID` (Scopus IDs in author order) and `check_authors` (`YES` for a paper with an author whose merged spellings look unlike, e.g. `ENDRASS B` / `LUGRIN B`) |
 
 A person’s spelling is the most frequent in `M`, then the most recent,
 then the longest; a spelling with letters lost (`KAI Z` for `KACIC Z`)
@@ -549,13 +549,14 @@ share a spelling under different IDs are left as they are.
 M1 <- authors_clean(M, ids = "scopus_exports")    # the folder of raw Scopus CSV exports
 ```
 
-That is all most analyses need. A message gives the counts and says why
-any paper was left untouched. To see what changed:
+A message gives the counts and says why any paper was left untouched.
+The columns as they came in are kept beside the cleaned ones
+(`AU_ORIGINAL`, `AF_ORIGINAL`), with `AU_ID` and `check_authors`:
 
 ``` r
 
-M1 <- authors_clean(M, ids = "scopus_exports", output = "all")
 subset(M1, check_authors == "YES")                # the papers to look at
+M1 <- authors_clean(M, ids = "scopus_exports", output = "minimal")   # AU and AF rewritten, nothing added
 ```
 
 To add the ORCID merges, run with `level = "needs_decision"`: the first
@@ -577,8 +578,8 @@ deletes one, and rewrites only the papers whose keywords change.
 ``` r
 
 keywords_clean(data, columns = "DE", level = c("confirmed", "all"), decisions = NULL,
-               min_papers = 5, replace = NULL, titles = "TI", output = c("minimal", "all"))
-keywords_merge(data, decisions, columns = "DE", replace = NULL, output = c("minimal", "all"))
+               min_papers = 5, replace = NULL, titles = "TI", output = c("all", "minimal"))
+keywords_merge(data, decisions, columns = "DE", replace = NULL, output = c("all", "minimal"))
 ```
 
 | Argument | What it does |
@@ -587,7 +588,7 @@ keywords_merge(data, decisions, columns = "DE", replace = NULL, output = c("mini
 | `level = "all"` | Merges nothing: returns `M` unchanged and writes every merge to the `decisions` sheet, with a prompt for a model beside it |
 | `min_papers` | Only keywords in this many papers or more go to the sheet. Default 5 |
 | `replace` | Your `OLD`/`NEW` table: a data frame or a `.csv`/`.xlsx` file; several are applied in order |
-| `output = "all"` | Adds `DE_ORIGINAL` |
+| `output = "all"` | Default; `"minimal"` adds nothing. Adds `DE_ORIGINAL` |
 
 ``` r
 
@@ -627,8 +628,8 @@ M2 <- keywords_merge(M, decisions = "keyword_decisions.xlsx", by = "edit")
 Gives each institution one name in `AU_UN` and returns `M`, the way `authors_clean()` uses Scopus author IDs. The confirmed steps: the institutions OpenAlex links to each paper's authors (by OpenAlex institution ID); for papers OpenAlex does not cover, an address OpenAlex linked on another paper, then the institution part of the address (a university before a college, before an institute or company) if it is the name of one institution OpenAlex knows; what is left keeps its written name, with names written differently (case, punctuation, accents, spaces) made one. Two institutions OpenAlex keeps apart are never merged; two that share a name get their country code (`NORTHEASTERN UNIVERSITY, US` / `, CN`).
 
 ```r
-M1 <- institutions_clean(M)                                      # confirmed only
-M1 <- institutions_clean(M, output = "all")                      # also AU_UN_ID (OpenAlex IDs)
+M1 <- institutions_clean(M)                                      # confirmed only; adds AU_UN_ID (OpenAlex IDs), keeps AU_UN_ORIGINAL
+M1 <- institutions_clean(M, output = "minimal")                  # AU_UN only
 
 institutions_clean(M, level = "all", decisions = "institution_decisions.xlsx")   # the sheet only
 # ... a person or a model adds `merge` (yes / no) ...

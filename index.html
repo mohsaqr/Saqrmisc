@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">Saqrmisc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.20</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -847,7 +847,7 @@
 <code class="sourceCode R"><span><span class="fu"><a href="reference/authors_clean.html">authors_clean</a></span><span class="op">(</span><span class="va">data</span>, <span class="va">ids</span>, record_id <span class="op">=</span> <span class="st">"eid"</span>, authors <span class="op">=</span> <span class="st">"AU"</span>, full_names <span class="op">=</span> <span class="st">"AF"</span>,</span>
 <span>              year <span class="op">=</span> <span class="st">"PY"</span>, level <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"confirmed"</span>, <span class="st">"needs_decision"</span><span class="op">)</span>,</span>
 <span>              decisions <span class="op">=</span> <span class="cn">NULL</span>, doi <span class="op">=</span> <span class="st">"DI"</span>, mailto <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>              output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"minimal"</span>, <span class="st">"all"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>              output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"minimal"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="41%">
@@ -869,17 +869,17 @@
 </tr>
 <tr>
 <td><code>output = "all"</code></td>
-<td>Adds <code>AU_ORIGINAL</code>, <code>AU_ID</code> (Scopus IDs in author order) and <code>check_authors</code> (<code>YES</code> for a paper with an author whose merged spellings look unlike, e.g. <code>ENDRASS B</code> / <code>LUGRIN B</code>)</td>
+<td>Default; <code>"minimal"</code> adds nothing. Adds <code>AU_ORIGINAL</code>, <code>AU_ID</code> (Scopus IDs in author order) and <code>check_authors</code> (<code>YES</code> for a paper with an author whose merged spellings look unlike, e.g. <code>ENDRASS B</code> / <code>LUGRIN B</code>)</td>
 </tr>
 </tbody>
 </table>
 <p>A person’s spelling is the most frequent in <code>M</code>, then the most recent, then the longest; a spelling with letters lost (<code>KAI Z</code> for <code>KACIC Z</code>) is never chosen. Authors not merged keep their spelling, and people who share a spelling under different IDs are left as they are.</p>
 <div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M1</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/authors_clean.html">authors_clean</a></span><span class="op">(</span><span class="va">M</span>, ids <span class="op">=</span> <span class="st">"scopus_exports"</span><span class="op">)</span>    <span class="co"># the folder of raw Scopus CSV exports</span></span></code></pre></div>
-<p>That is all most analyses need. A message gives the counts and says why any paper was left untouched. To see what changed:</p>
+<p>A message gives the counts and says why any paper was left untouched. The columns as they came in are kept beside the cleaned ones (<code>AU_ORIGINAL</code>, <code>AF_ORIGINAL</code>), with <code>AU_ID</code> and <code>check_authors</code>:</p>
 <div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">M1</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/authors_clean.html">authors_clean</a></span><span class="op">(</span><span class="va">M</span>, ids <span class="op">=</span> <span class="st">"scopus_exports"</span>, output <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">M1</span>, <span class="va">check_authors</span> <span class="op">==</span> <span class="st">"YES"</span><span class="op">)</span>                <span class="co"># the papers to look at</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">M1</span>, <span class="va">check_authors</span> <span class="op">==</span> <span class="st">"YES"</span><span class="op">)</span>                <span class="co"># the papers to look at</span></span>
+<span><span class="va">M1</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/authors_clean.html">authors_clean</a></span><span class="op">(</span><span class="va">M</span>, ids <span class="op">=</span> <span class="st">"scopus_exports"</span>, output <span class="op">=</span> <span class="st">"minimal"</span><span class="op">)</span>   <span class="co"># AU and AF rewritten, nothing added</span></span></code></pre></div>
 <p>To add the ORCID merges, run with <code>level = "needs_decision"</code>: the first run writes the candidates to <code>decisions</code> and applies none; write <code>merge</code> in <code>decision</code> for the right ones and run the same call again.</p>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M2</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/authors_clean.html">authors_clean</a></span><span class="op">(</span><span class="va">M</span>, ids <span class="op">=</span> <span class="st">"scopus_exports"</span>, level <span class="op">=</span> <span class="st">"needs_decision"</span>,</span>
@@ -893,8 +893,8 @@
 <p>Gives each concept one keyword in the author keywords (<code>DE</code>) and returns <code>M</code>, ready for bibliometrix. It works on the distinct keywords, never deletes one, and rewrites only the papers whose keywords change.</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/keywords_clean.html">keywords_clean</a></span><span class="op">(</span><span class="va">data</span>, columns <span class="op">=</span> <span class="st">"DE"</span>, level <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"confirmed"</span>, <span class="st">"all"</span><span class="op">)</span>, decisions <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>               min_papers <span class="op">=</span> <span class="fl">5</span>, replace <span class="op">=</span> <span class="cn">NULL</span>, titles <span class="op">=</span> <span class="st">"TI"</span>, output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"minimal"</span>, <span class="st">"all"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/keywords_merge.html">keywords_merge</a></span><span class="op">(</span><span class="va">data</span>, <span class="va">decisions</span>, columns <span class="op">=</span> <span class="st">"DE"</span>, replace <span class="op">=</span> <span class="cn">NULL</span>, output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"minimal"</span>, <span class="st">"all"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>               min_papers <span class="op">=</span> <span class="fl">5</span>, replace <span class="op">=</span> <span class="cn">NULL</span>, titles <span class="op">=</span> <span class="st">"TI"</span>, output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"minimal"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/keywords_merge.html">keywords_merge</a></span><span class="op">(</span><span class="va">data</span>, <span class="va">decisions</span>, columns <span class="op">=</span> <span class="st">"DE"</span>, replace <span class="op">=</span> <span class="cn">NULL</span>, output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"minimal"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="41%">
@@ -923,7 +923,7 @@
 </tr>
 <tr>
 <td><code>output = "all"</code></td>
-<td>Adds <code>DE_ORIGINAL</code>
+<td>Default; <code>"minimal"</code> adds nothing. Adds <code>DE_ORIGINAL</code>
 </td>
 </tr>
 </tbody>
@@ -943,8 +943,8 @@
 <span id="cb37-6"><a href="#cb37-6" tabindex="-1"></a><span class="at">Gives each institution one name in </span><span class="st">`</span>AU_UN<span class="st">`</span><span class="at"> and returns </span><span class="st">`</span>M<span class="st">`</span><span class="at">, the way </span><span class="st">`</span><span class="fu">authors_clean</span>()<span class="st">`</span><span class="at"> uses Scopus author IDs. The confirmed steps: the institutions OpenAlex links to each paper's authors (by OpenAlex institution ID); for papers OpenAlex does not cover, an address OpenAlex linked on another paper, then the institution part of the address (a university before a college, before an institute or company) if it is the name of one institution OpenAlex knows; what is left keeps its written name, with names written differently (case, punctuation, accents, spaces) made one. Two institutions OpenAlex keeps apart are never merged; two that share a name get their country code (</span><span class="st">`</span>NORTHEASTERN UNIVERSITY, US<span class="st">`</span><span class="at"> / </span><span class="st">`</span>, CN<span class="st">`</span><span class="at">).</span></span>
 <span id="cb37-7"><a href="#cb37-7" tabindex="-1"></a></span>
 <span id="cb37-8"><a href="#cb37-8" tabindex="-1"></a><span class="st">```</span>r</span>
-<span id="cb37-9"><a href="#cb37-9" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fu">institutions_clean</span>(M)                                      <span class="co"># confirmed only</span></span>
-<span id="cb37-10"><a href="#cb37-10" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fu">institutions_clean</span>(M, <span class="at">output =</span> <span class="st">"all"</span>)                      <span class="co"># also AU_UN_ID (OpenAlex IDs)</span></span>
+<span id="cb37-9"><a href="#cb37-9" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fu">institutions_clean</span>(M)                                      <span class="co"># confirmed only; adds AU_UN_ID (OpenAlex IDs), keeps AU_UN_ORIGINAL</span></span>
+<span id="cb37-10"><a href="#cb37-10" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fu">institutions_clean</span>(M, <span class="at">output =</span> <span class="st">"minimal"</span>)                  <span class="co"># AU_UN only</span></span>
 <span id="cb37-11"><a href="#cb37-11" tabindex="-1"></a></span>
 <span id="cb37-12"><a href="#cb37-12" tabindex="-1"></a><span class="fu">institutions_clean</span>(M, <span class="at">level =</span> <span class="st">"all"</span>, <span class="at">decisions =</span> <span class="st">"institution_decisions.xlsx"</span>)   <span class="co"># the sheet only</span></span>
 <span id="cb37-13"><a href="#cb37-13" tabindex="-1"></a><span class="co"># ... a person or a model adds `merge` (yes / no) ...</span></span>

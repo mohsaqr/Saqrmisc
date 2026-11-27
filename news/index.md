@@ -1,5 +1,18 @@
 # Changelog
 
+## Saqrmisc 0.9.21
+
+- `output = "all"` is now the default of
+  [`authors_clean()`](https://pak.dynasite.org/Saqrmisc/reference/authors_clean.md),
+  [`keywords_clean()`](https://pak.dynasite.org/Saqrmisc/reference/keywords_clean.md),
+  [`keywords_merge()`](https://pak.dynasite.org/Saqrmisc/reference/keywords_merge.md),
+  [`institutions_clean()`](https://pak.dynasite.org/Saqrmisc/reference/institutions_clean.md)
+  and
+  [`institutions_merge()`](https://pak.dynasite.org/Saqrmisc/reference/institutions_merge.md)
+  (breaking): the columns as they came in are kept as `_ORIGINAL` beside
+  the cleaned ones, with `AU_ID`, `check_authors` and `AU_UN_ID`. Pass
+  `output = "minimal"` for the cleaned columns alone.
+
 ## Saqrmisc 0.9.20
 
 - [`keywords_merge()`](https://pak.dynasite.org/Saqrmisc/reference/keywords_merge.md)

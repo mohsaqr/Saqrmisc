@@ -43,7 +43,7 @@ differ, is left untouched; the message names the reasons."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">Saqrmisc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.20</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -110,7 +110,7 @@ differ, is left untouched; the message names the reasons.</p>
 <span>  decisions <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  doi <span class="op">=</span> <span class="st">"DI"</span>,</span>
 <span>  mailto <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"minimal"</span>, <span class="st">"all"</span><span class="op">)</span></span>
+<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"minimal"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -171,8 +171,8 @@ pool. Default `NULL` sends none.</p></dd>
 
 
 <dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
-<dd><p>`"minimal"` (default) returns `data` with `authors` and
-`full_names` rewritten and nothing added. `"all"` also adds
+<dd><p>`"minimal"` returns `data` with `authors` and
+`full_names` rewritten and nothing added. `"all"` (default) also adds
 `AU_ORIGINAL` (and `AF_ORIGINAL`), the columns as they came in (kept, not
 replaced, when `data` already has them); `AU_ID`, the Scopus IDs in the
 order of the authors (`NA` for an untouched paper); and `check_authors`,
@@ -226,16 +226,16 @@ arXiv:2205.01833.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">authors_clean</span><span class="op">(</span><span class="va">M</span>, ids <span class="op">=</span> <span class="va">scopus</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> authors_clean: 1 people given one spelling (0 by decision); 1 papers changed; 0 papers to check; 0 papers untouched</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        eid                  AU   PY</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2-s2.0-1 PEREZ-MARIN D;KIM J 2019</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2-s2.0-2 PEREZ-MARIN D;KIM J 2020</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2-s2.0-3       PEREZ-MARIN D 2021</span>
-<span class="r-in"><span><span class="fu">authors_clean</span><span class="op">(</span><span class="va">M</span>, ids <span class="op">=</span> <span class="va">scopus</span>, output <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> authors_clean: 1 people given one spelling (0 by decision); 1 papers changed; 0 papers to check; 0 papers untouched</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        eid                  AU   PY         AU_ORIGINAL   AU_ID check_authors</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 2-s2.0-1 PEREZ-MARIN D;KIM J 2019   PREZ-MARN D;KIM J 111;201            NO</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2 2-s2.0-2 PEREZ-MARIN D;KIM J 2020 PEREZ-MARIN D;KIM J 111;202            NO</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3 2-s2.0-3       PEREZ-MARIN D 2021       PEREZ-MARIN D     111            NO</span>
+<span class="r-in"><span><span class="fu">authors_clean</span><span class="op">(</span><span class="va">M</span>, ids <span class="op">=</span> <span class="va">scopus</span>, output <span class="op">=</span> <span class="st">"minimal"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> authors_clean: 1 people given one spelling (0 by decision); 1 papers changed; 0 papers to check; 0 papers untouched</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        eid                  AU   PY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2-s2.0-1 PEREZ-MARIN D;KIM J 2019</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2-s2.0-2 PEREZ-MARIN D;KIM J 2020</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2-s2.0-3       PEREZ-MARIN D 2021</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

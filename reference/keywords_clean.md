@@ -57,7 +57,7 @@ keywords_clean(
   min_papers = 5,
   replace = NULL,
   titles = "TI",
-  output = c("minimal", "all")
+  output = c("all", "minimal")
 )
 ```
 
@@ -113,10 +113,9 @@ keywords_clean(
 
 - output:
 
-  \`"minimal"\` (default) returns \`data\` with the keyword columns
-  rewritten and nothing added. \`"all"\` also adds
-  \`\<column\>\_ORIGINAL\` for each column, as it came in (kept when
-  \`data\` already has it).
+  \`"minimal"\` returns \`data\` with the keyword columns rewritten and
+  nothing added. \`"all"\` (default) also adds \`\<column\>\_ORIGINAL\`
+  for each column, as it came in (kept when \`data\` already has it).
 
 ## Value
 
@@ -169,22 +168,22 @@ keywords_clean(papers)
 #> 1   Paper one CHATBOT; NATURAL LANGUAGE PROCESSING; AI
 #> 2   Paper two    CHATBOT; NLP; ARTIFICIAL INTELLIGENCE
 #> 3 Paper three              CHATBOT; E-LEARNING; SURVEY
+#>                                      DE_ORIGINAL
+#> 1 CHATBOT; NATURAL LANGUAGE PROCESSING (NLP); AI
+#> 2        CHAT-BOTS; NLP; ARTIFICIAL INTELLIGENCE
+#> 3                   CHATBOTS; E-LEARNING; SURVEY
 keywords_clean(papers, replace = data.frame(OLD = "AI", NEW = "ARTIFICIAL INTELLIGENCE"),
-               output = "all")
+               output = "minimal")
 #> keywords: DE: 9 written forms became 6 keywords; 3 papers changed
 #>            TI                                                            DE
 #> 1   Paper one CHATBOT; NATURAL LANGUAGE PROCESSING; ARTIFICIAL INTELLIGENCE
 #> 2   Paper two                         CHATBOT; NLP; ARTIFICIAL INTELLIGENCE
 #> 3 Paper three                                   CHATBOT; E-LEARNING; SURVEY
-#>                                      DE_ORIGINAL
-#> 1 CHATBOT; NATURAL LANGUAGE PROCESSING (NLP); AI
-#> 2        CHAT-BOTS; NLP; ARTIFICIAL INTELLIGENCE
-#> 3                   CHATBOTS; E-LEARNING; SURVEY
 
 # Every merge to a sheet, for a person or a model to check.
 sheet <- tempfile(fileext = ".csv")
 cleaned <- keywords_clean(papers, level = "all", decisions = sheet, min_papers = 1)
-#> file21ed22c42fd0.csv: 5 groups and single keywords, 2 confirmed merges and 2 to check, keywords in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then keywords_merge(data, decisions = "file21ed22c42fd0.csv"). A prompt for a model is in file21ed22c42fd0_prompt.txt.
+#> file1e527e1f1476.csv: 5 groups and single keywords, 2 confirmed merges and 2 to check, keywords in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then keywords_merge(data, decisions = "file1e527e1f1476.csv"). A prompt for a model is in file1e527e1f1476_prompt.txt.
 utils::read.csv(sheet)
 #>   group                        name    keyword keyword_backup         status
 #> 1     1                     CHATBOT  CHAT-BOTS      CHAT-BOTS      confirmed

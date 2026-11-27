@@ -39,7 +39,7 @@ authors_clean(
   decisions = NULL,
   doi = "DI",
   mailto = NULL,
-  output = c("minimal", "all")
+  output = c("all", "minimal")
 )
 ```
 
@@ -99,8 +99,8 @@ authors_clean(
 
 - output:
 
-  \`"minimal"\` (default) returns \`data\` with \`authors\` and
-  \`full_names\` rewritten and nothing added. \`"all"\` also adds
+  \`"minimal"\` returns \`data\` with \`authors\` and \`full_names\`
+  rewritten and nothing added. \`"all"\` (default) also adds
   \`AU_ORIGINAL\` (and \`AF_ORIGINAL\`), the columns as they came in
   (kept, not replaced, when \`data\` already has them); \`AU_ID\`, the
   Scopus IDs in the order of the authors (\`NA\` for an untouched
@@ -155,14 +155,14 @@ M <- data.frame(
 )
 authors_clean(M, ids = scopus)
 #> authors_clean: 1 people given one spelling (0 by decision); 1 papers changed; 0 papers to check; 0 papers untouched
-#>        eid                  AU   PY
-#> 1 2-s2.0-1 PEREZ-MARIN D;KIM J 2019
-#> 2 2-s2.0-2 PEREZ-MARIN D;KIM J 2020
-#> 3 2-s2.0-3       PEREZ-MARIN D 2021
-authors_clean(M, ids = scopus, output = "all")
-#> authors_clean: 1 people given one spelling (0 by decision); 1 papers changed; 0 papers to check; 0 papers untouched
 #>        eid                  AU   PY         AU_ORIGINAL   AU_ID check_authors
 #> 1 2-s2.0-1 PEREZ-MARIN D;KIM J 2019   PREZ-MARN D;KIM J 111;201            NO
 #> 2 2-s2.0-2 PEREZ-MARIN D;KIM J 2020 PEREZ-MARIN D;KIM J 111;202            NO
 #> 3 2-s2.0-3       PEREZ-MARIN D 2021       PEREZ-MARIN D     111            NO
+authors_clean(M, ids = scopus, output = "minimal")
+#> authors_clean: 1 people given one spelling (0 by decision); 1 papers changed; 0 papers to check; 0 papers untouched
+#>        eid                  AU   PY
+#> 1 2-s2.0-1 PEREZ-MARIN D;KIM J 2019
+#> 2 2-s2.0-2 PEREZ-MARIN D;KIM J 2020
+#> 3 2-s2.0-3       PEREZ-MARIN D 2021
 ```

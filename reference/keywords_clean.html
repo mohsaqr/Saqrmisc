@@ -91,7 +91,7 @@ by its `merge` answers, or by the edits of `keyword` against the untouched
 
     <a class="navbar-brand me-2" href="../index.html">Saqrmisc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.20</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -179,7 +179,7 @@ by its `merge` answers, or by the edits of `keyword` against the untouched
 <span>  min_papers <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  replace <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  titles <span class="op">=</span> <span class="st">"TI"</span>,</span>
-<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"minimal"</span>, <span class="st">"all"</span><span class="op">)</span></span>
+<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"minimal"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -236,8 +236,8 @@ the sheet. Default `"TI"`; skipped when `data` has no such column.</p></dd>
 
 
 <dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
-<dd><p>`"minimal"` (default) returns `data` with the keyword columns
-rewritten and nothing added. `"all"` also adds `&lt;column&gt;_ORIGINAL` for
+<dd><p>`"minimal"` returns `data` with the keyword columns
+rewritten and nothing added. `"all"` (default) also adds `&lt;column&gt;_ORIGINAL` for
 each column, as it came in (kept when `data` already has it).</p></dd>
 
 </dl></div>
@@ -290,22 +290,22 @@ Datasets* (3rd ed.), chapter 3. Cambridge University Press.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   Paper one CHATBOT; NATURAL LANGUAGE PROCESSING; AI</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2   Paper two    CHATBOT; NLP; ARTIFICIAL INTELLIGENCE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3 Paper three              CHATBOT; E-LEARNING; SURVEY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                      DE_ORIGINAL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 CHATBOT; NATURAL LANGUAGE PROCESSING (NLP); AI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2        CHAT-BOTS; NLP; ARTIFICIAL INTELLIGENCE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                   CHATBOTS; E-LEARNING; SURVEY</span>
 <span class="r-in"><span><span class="fu">keywords_clean</span><span class="op">(</span><span class="va">papers</span>, replace <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>OLD <span class="op">=</span> <span class="st">"AI"</span>, NEW <span class="op">=</span> <span class="st">"ARTIFICIAL INTELLIGENCE"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>               output <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>               output <span class="op">=</span> <span class="st">"minimal"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> keywords: DE: 9 written forms became 6 keywords; 3 papers changed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            TI                                                            DE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   Paper one CHATBOT; NATURAL LANGUAGE PROCESSING; ARTIFICIAL INTELLIGENCE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2   Paper two                         CHATBOT; NLP; ARTIFICIAL INTELLIGENCE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3 Paper three                                   CHATBOT; E-LEARNING; SURVEY</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                      DE_ORIGINAL</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 CHATBOT; NATURAL LANGUAGE PROCESSING (NLP); AI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2        CHAT-BOTS; NLP; ARTIFICIAL INTELLIGENCE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                   CHATBOTS; E-LEARNING; SURVEY</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Every merge to a sheet, for a person or a model to check.</span></span></span>
 <span class="r-in"><span><span class="va">sheet</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".csv"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cleaned</span> <span class="op">&lt;-</span> <span class="fu">keywords_clean</span><span class="op">(</span><span class="va">papers</span>, level <span class="op">=</span> <span class="st">"all"</span>, decisions <span class="op">=</span> <span class="va">sheet</span>, min_papers <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> file21ed22c42fd0.csv: 5 groups and single keywords, 2 confirmed merges and 2 to check, keywords in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then keywords_merge(data, decisions = "file21ed22c42fd0.csv"). A prompt for a model is in file21ed22c42fd0_prompt.txt.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> file1e527e1f1476.csv: 5 groups and single keywords, 2 confirmed merges and 2 to check, keywords in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then keywords_merge(data, decisions = "file1e527e1f1476.csv"). A prompt for a model is in file1e527e1f1476_prompt.txt.</span>
 <span class="r-in"><span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">sheet</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   group                        name    keyword keyword_backup         status</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1     1                     CHATBOT  CHAT-BOTS      CHAT-BOTS      confirmed</span>
