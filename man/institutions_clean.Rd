@@ -15,7 +15,7 @@ institutions_clean(
   openalex = TRUE,
   cache = .in_default_cache(),
   mailto = NULL,
-  output = c("minimal", "all")
+  output = c("all", "minimal")
 )
 }
 \arguments{
@@ -56,8 +56,8 @@ Default: a folder in [tools::R_user_dir()]. Delete it to ask again.}
 \item{mailto}{An e-mail address for OpenAlex's polite pool (faster, more
 reliable). Sent only to OpenAlex, and only when you give it.}
 
-\item{output}{`"minimal"` (default) returns `data` with `AU_UN` written
-and nothing else added. `"all"` also adds `AU_UN_ID` (the OpenAlex IDs
+\item{output}{`"minimal"` returns `data` with `AU_UN` written
+and nothing else added. `"all"` (default) also adds `AU_UN_ID` (the OpenAlex IDs
 of each paper's institutions, `;`-separated, `NA` where none) and, when
 `data` has an `AU_UN` already, `AU_UN_ORIGINAL`.}
 }

@@ -1,3 +1,11 @@
+# Saqrmisc 0.9.21
+
+* `output = "all"` is now the default of `authors_clean()`,
+  `keywords_clean()`, `keywords_merge()`, `institutions_clean()` and
+  `institutions_merge()` (breaking): the columns as they came in are kept
+  as `_ORIGINAL` beside the cleaned ones, with `AU_ID`, `check_authors` and
+  `AU_UN_ID`. Pass `output = "minimal"` for the cleaned columns alone.
+
 # Saqrmisc 0.9.20
 
 * `keywords_merge()` and `institutions_merge()` gain `merge_column`

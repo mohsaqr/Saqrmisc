@@ -36,9 +36,14 @@ quiet_clean <- function(...) suppressMessages(authors_clean(...))
 
 test_that("one Scopus ID gets one spelling, and the result is the data frame", {
   case <- make_case()
-  out <- quiet_clean(case$papers, ids = case$ids)
+  out <- quiet_clean(case$papers, ids = case$ids, output = "minimal")
   expect_s3_class(out, "data.frame")
   expect_identical(names(out), names(case$papers))
+  # The default is output = "all": the same cleaning, the original kept beside it.
+  by_default <- quiet_clean(case$papers, ids = case$ids)
+  expect_identical(by_default, quiet_clean(case$papers, ids = case$ids, output = "all"))
+  expect_identical(by_default$AU_ORIGINAL, case$papers$AU)
+  expect_identical(by_default[names(out)], out)
   expect_identical(nrow(out), nrow(case$papers))
   # 111 appears as PEREZ-MARIN D twice and PREZ-MARN D twice; the spelling
   # with letters lost is never picked.

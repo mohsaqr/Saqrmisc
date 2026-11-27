@@ -7,9 +7,16 @@ split_kw <- function(x) lapply(strsplit(x, ";", fixed = TRUE), \(k) sort(trimws(
 test_that("the result is the data frame, and papers with nothing to change keep their text", {
   papers <- data.frame(TI = c("a", "b", "c"),
                        DE = c("CHATBOT;  AGENT", "CHAT-BOTS; AGENT", "E-LEARNING ;USABILITY"))
-  cleaned <- kc(papers)
+  cleaned <- kc(papers, output = "minimal")
   expect_s3_class(cleaned, "data.frame")
   expect_identical(names(cleaned), names(papers))
+  # The default is output = "all": the same cleaning, the original kept beside it.
+  by_default <- kc(papers)
+  expect_identical(by_default, kc(papers, output = "all"))
+  expect_identical(by_default$DE_ORIGINAL, papers$DE)
+  expect_identical(by_default[names(papers)], cleaned)
+  merged <- suppressMessages(keywords_merge(papers, decisions = data.frame(name = "A", keyword = "B", merge = "yes")))
+  expect_identical(merged$DE_ORIGINAL, papers$DE)
   expect_identical(cleaned$TI, papers$TI)
   # CHATBOT and CHAT-BOTS tie on papers: the shorter wins, so paper 1 is untouched.
   expect_identical(kw_of(cleaned), c("CHATBOT;  AGENT", "CHATBOT; AGENT", "E-LEARNING ;USABILITY"))

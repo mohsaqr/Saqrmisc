@@ -14,7 +14,7 @@ institutions_merge(
   openalex = TRUE,
   cache = .in_default_cache(),
   mailto = NULL,
-  output = c("minimal", "all"),
+  output = c("all", "minimal"),
   merge_column = "merge"
 )
 }

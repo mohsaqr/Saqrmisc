@@ -15,7 +15,7 @@ authors_clean(
   decisions = NULL,
   doi = "DI",
   mailto = NULL,
-  output = c("minimal", "all")
+  output = c("all", "minimal")
 )
 }
 \arguments{
@@ -51,8 +51,8 @@ when it does.}
 \item{mailto}{Optional e-mail address sent to OpenAlex to use its polite
 pool. Default `NULL` sends none.}
 
-\item{output}{`"minimal"` (default) returns `data` with `authors` and
-`full_names` rewritten and nothing added. `"all"` also adds
+\item{output}{`"minimal"` returns `data` with `authors` and
+`full_names` rewritten and nothing added. `"all"` (default) also adds
 `AU_ORIGINAL` (and `AF_ORIGINAL`), the columns as they came in (kept, not
 replaced, when `data` already has them); `AU_ID`, the Scopus IDs in the
 order of the authors (`NA` for an untouched paper); and `check_authors`,
@@ -114,7 +114,7 @@ M <- data.frame(
   PY = c(2019, 2020, 2021)
 )
 authors_clean(M, ids = scopus)
-authors_clean(M, ids = scopus, output = "all")
+authors_clean(M, ids = scopus, output = "minimal")
 
 }
 \references{

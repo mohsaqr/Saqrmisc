@@ -10,7 +10,7 @@ keywords_merge(
   by = c("merge", "edit"),
   columns = "DE",
   replace = NULL,
-  output = c("minimal", "all"),
+  output = c("all", "minimal"),
   merge_column = "merge"
 )
 }

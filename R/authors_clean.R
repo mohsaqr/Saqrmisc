@@ -50,8 +50,8 @@
 #' @param doi Name of the DOI column, used to ask OpenAlex. Default `"DI"`.
 #' @param mailto Optional e-mail address sent to OpenAlex to use its polite
 #'   pool. Default `NULL` sends none.
-#' @param output `"minimal"` (default) returns `data` with `authors` and
-#'   `full_names` rewritten and nothing added. `"all"` also adds
+#' @param output `"minimal"` returns `data` with `authors` and
+#'   `full_names` rewritten and nothing added. `"all"` (default) also adds
 #'   `AU_ORIGINAL` (and `AF_ORIGINAL`), the columns as they came in (kept, not
 #'   replaced, when `data` already has them); `AU_ID`, the Scopus IDs in the
 #'   order of the authors (`NA` for an untouched paper); and `check_authors`,
@@ -96,7 +96,7 @@
 #'   PY = c(2019, 2020, 2021)
 #' )
 #' authors_clean(M, ids = scopus)
-#' authors_clean(M, ids = scopus, output = "all")
+#' authors_clean(M, ids = scopus, output = "minimal")
 #'
 #' @export
 authors_clean <- function(data,
@@ -109,7 +109,7 @@ authors_clean <- function(data,
                           decisions = NULL,
                           doi = "DI",
                           mailto = NULL,
-                          output = c("minimal", "all")) {
+                          output = c("all", "minimal")) {
   level <- match.arg(level)
   output <- match.arg(output)
   if (!is.data.frame(data)) .bad_input("`data` must be a data frame")

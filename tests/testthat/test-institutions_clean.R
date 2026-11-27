@@ -63,8 +63,11 @@ test_that("the institution part of an address is the strongest kind", {
 
 test_that("the result is the data with AU_UN; without OpenAlex every institution comes from the address", {
   papers <- institution_papers()
-  out <- ic(papers, openalex = FALSE)
+  out <- ic(papers, openalex = FALSE, output = "minimal")
   expect_identical(names(out), c(names(papers), "AU_UN"))
+  # The default is output = "all".
+  expect_identical(ic(papers, openalex = FALSE), ic(papers, openalex = FALSE, output = "all"))
+  expect_identical(ic(papers, openalex = FALSE)[names(out)], out)
   expect_identical(out[names(papers)], papers)
   expect_identical(out$AU_UN[5], "NANKAI UNIVERSITY; ACME")
   all <- ic(papers, openalex = FALSE, output = "all")

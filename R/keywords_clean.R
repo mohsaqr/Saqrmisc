@@ -79,8 +79,8 @@
 #'   needs readxl.
 #' @param titles Name of the title column, used for the `example` column of
 #'   the sheet. Default `"TI"`; skipped when `data` has no such column.
-#' @param output `"minimal"` (default) returns `data` with the keyword columns
-#'   rewritten and nothing added. `"all"` also adds `<column>_ORIGINAL` for
+#' @param output `"minimal"` returns `data` with the keyword columns
+#'   rewritten and nothing added. `"all"` (default) also adds `<column>_ORIGINAL` for
 #'   each column, as it came in (kept when `data` already has it).
 #'
 #' @return With `level = "confirmed"`: `data`, same class, rows and columns,
@@ -119,7 +119,7 @@
 #' )
 #' keywords_clean(papers)
 #' keywords_clean(papers, replace = data.frame(OLD = "AI", NEW = "ARTIFICIAL INTELLIGENCE"),
-#'                output = "all")
+#'                output = "minimal")
 #'
 #' # Every merge to a sheet, for a person or a model to check.
 #' sheet <- tempfile(fileext = ".csv")
@@ -133,7 +133,7 @@ keywords_clean <- function(data,
                            min_papers = 5,
                            replace = NULL,
                            titles = "TI",
-                           output = c("minimal", "all")) {
+                           output = c("all", "minimal")) {
   level <- match.arg(level)
   output <- match.arg(output)
   .kw_check_columns(data, columns)
@@ -245,7 +245,7 @@ keywords_clean <- function(data,
 #' keywords_merge(papers, decisions = reviewed, merge_column = c("merge_KB", "merge_LLM"))
 #' @export
 keywords_merge <- function(data, decisions, by = c("merge", "edit"), columns = "DE", replace = NULL,
-                           output = c("minimal", "all"), merge_column = "merge") {
+                           output = c("all", "minimal"), merge_column = "merge") {
   by <- match.arg(by)
   output <- match.arg(output)
   .kw_check_columns(data, columns)

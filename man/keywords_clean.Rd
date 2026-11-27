@@ -12,7 +12,7 @@ keywords_clean(
   min_papers = 5,
   replace = NULL,
   titles = "TI",
-  output = c("minimal", "all")
+  output = c("all", "minimal")
 )
 }
 \arguments{
@@ -50,8 +50,8 @@ needs readxl.}
 \item{titles}{Name of the title column, used for the `example` column of
 the sheet. Default `"TI"`; skipped when `data` has no such column.}
 
-\item{output}{`"minimal"` (default) returns `data` with the keyword columns
-rewritten and nothing added. `"all"` also adds `<column>_ORIGINAL` for
+\item{output}{`"minimal"` returns `data` with the keyword columns
+rewritten and nothing added. `"all"` (default) also adds `<column>_ORIGINAL` for
 each column, as it came in (kept when `data` already has it).}
 }
 \value{
@@ -129,7 +129,7 @@ papers <- data.frame(
 )
 keywords_clean(papers)
 keywords_clean(papers, replace = data.frame(OLD = "AI", NEW = "ARTIFICIAL INTELLIGENCE"),
-               output = "all")
+               output = "minimal")
 
 # Every merge to a sheet, for a person or a model to check.
 sheet <- tempfile(fileext = ".csv")

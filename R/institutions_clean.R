@@ -76,8 +76,8 @@
 #'   Default: a folder in [tools::R_user_dir()]. Delete it to ask again.
 #' @param mailto An e-mail address for OpenAlex's polite pool (faster, more
 #'   reliable). Sent only to OpenAlex, and only when you give it.
-#' @param output `"minimal"` (default) returns `data` with `AU_UN` written
-#'   and nothing else added. `"all"` also adds `AU_UN_ID` (the OpenAlex IDs
+#' @param output `"minimal"` returns `data` with `AU_UN` written
+#'   and nothing else added. `"all"` (default) also adds `AU_UN_ID` (the OpenAlex IDs
 #'   of each paper's institutions, `;`-separated, `NA` where none) and, when
 #'   `data` has an `AU_UN` already, `AU_UN_ORIGINAL`.
 #'
@@ -129,7 +129,7 @@ institutions_clean <- function(data,
                                openalex = TRUE,
                                cache = .in_default_cache(),
                                mailto = NULL,
-                               output = c("minimal", "all")) {
+                               output = c("all", "minimal")) {
   level <- match.arg(level)
   output <- match.arg(output)
   .in_check(data, affiliations, doi, openalex, cache, mailto)
@@ -219,7 +219,7 @@ institutions_clean <- function(data,
 #' @export
 institutions_merge <- function(data, decisions, by = c("merge", "edit"), affiliations = "C1", doi = "DI",
                                replace = NULL, openalex = TRUE, cache = .in_default_cache(), mailto = NULL,
-                               output = c("minimal", "all"), merge_column = "merge") {
+                               output = c("all", "minimal"), merge_column = "merge") {
   by <- match.arg(by)
   output <- match.arg(output)
   .in_check(data, affiliations, doi, openalex, cache, mailto)
