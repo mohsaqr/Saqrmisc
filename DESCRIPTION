@@ -1,7 +1,7 @@
 Package: Saqrmisc
 Type: Package
 Title: Miscellaneous Functions for Data Processing and Analysis
-Version: 0.9.21
+Version: 0.9.22
 Authors@R: 
     person("Mohammed", "Saqr", 
            email = "saqr@saqr.me",
@@ -28,6 +28,7 @@ Imports:
     tidyr,
     stats,
     grDevices,
+    parallel,
     utils
 Suggests:
     testthat (>= 3.0.0),

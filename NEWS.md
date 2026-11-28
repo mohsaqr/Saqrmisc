@@ -1,3 +1,58 @@
+# Saqrmisc 0.9.22
+
+## Descriptive bibliometrics: `biblio()` and the `biblio_*()` verbs
+
+`biblio()` describes a bibliometrix data frame in one call; fourteen verbs
+give each table on its own. Every result is a tidy data frame with
+`print()`, `summary()`, `plot()` and `as.data.frame()`. The counts follow
+bibliometrix's own rules, so its numbers are reproduced exactly (checked
+value by value against `biblioAnalysis()`, `summary()`, `dominance()`,
+`lotka()`, `bradford()` and `Hindex()` of bibliometrix 5.5.0), and they run
+in seconds on millions of papers.
+
+* `biblio()`: every table at once, the fields worked on side by side with
+  `cores`.
+* Every verb takes `span`, the first and last year to describe
+  (`span = c(1980, 2025)`; `NA` leaves an end open).
+* `every` gives a table for each period of that many years, stacked under a
+  column `period` (`every = 10` for decades): in `biblio_top()`,
+  `biblio_describe()`, `biblio_threshold()`, `biblio_dominance()`,
+  `biblio_distribution()`, `biblio_cited()`, `biblio_countries()`,
+  `biblio_hindex()`, `biblio_dominance_factor()` and `biblio()`.
+* `biblio_describe()`: the main information, with percentages.
+* `biblio_top()`: the most frequent sources, authors (with fractional
+  counts), institutions, countries, keywords or document types, with the
+  share of the papers and the cumulative share.
+* `biblio_threshold()`: how many sources, authors or keywords have at least
+  n papers, and the share they hold.
+* `biblio_distribution()`: papers per author, per source, citations per
+  paper, with summary statistics.
+* `biblio_dominance()`: concentration (Gini, Herfindahl-Hirschman, top
+  shares, entries holding half the papers), with bootstrap intervals on
+  several cores (`boot`, `cores`).
+* `biblio_trend()`: the annual production, or the top entries by year with
+  their rank and citations per paper.
+* `biblio_growth()`: yearly growth rate and doubling time with confidence
+  intervals (quasi-Poisson regression), beside bibliometrix's compound rate
+  and the average annual growth rate.
+* `biblio_collaboration()`: degree of collaboration, collaboration index,
+  collaboration coefficient and its modified form, in all and by year.
+* `biblio_lotka()`: Lotka's law as bibliometrix fits it, plus the
+  maximum-likelihood exponent with an interval.
+* `biblio_bradford()`: Bradford's zones and fit. One difference from
+  bibliometrix 5.5.0: when the core alone holds two thirds of the papers,
+  the core stays zone 1.
+* `biblio_hindex()`: h-, g- and m-index of authors or sources.
+* `biblio_dominance_factor()`: authors' dominance factor.
+* `biblio_cited()`: the most cited papers.
+* `biblio_countries()`: corresponding authors' countries with single- and
+  multiple-country papers and citations.
+* Two further differences from bibliometrix, both documented in the help
+  pages: a paper with no author list is left out of
+  `biblio_collaboration()` (not counted as single-authored), and
+  `biblio_dominance_factor()` gives counts, not `NA`, when an author list
+  is missing.
+
 # Saqrmisc 0.9.21
 
 * `output = "all"` is now the default of `authors_clean()`,

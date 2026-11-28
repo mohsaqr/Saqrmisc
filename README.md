@@ -588,6 +588,59 @@ keywords <- keywords_clean(M, replace = c("replace_kw.xlsx", "sanitized2-csv.xls
 
 ---
 
+### Descriptive bibliometrics: `biblio()` and the `biblio_*()` verbs
+
+`biblio()` describes a bibliometrix data frame in one call and returns every table; each table also has its own verb. The counts follow bibliometrix's own rules, so the numbers are those of `biblioAnalysis()`, `summary()`, `dominance()`, `lotka()`, `bradford()` and `Hindex()`, and they take seconds on millions of papers.
+
+```r
+report <- biblio(M, cores = 8)                       # every table; fields worked on side by side
+report                                               # lists the tables
+as.data.frame(report, what = "top_sources")          # one table as a plain data frame
+plot(report, what = "bradford")                      # its figure
+```
+
+Every verb takes `span`, the years to describe: `biblio(M, span = c(1980, 2025))`, or `c(2000, NA)` for an open end.
+
+`every` gives the same table for each period, stacked under a column `period`: `biblio_top(M, what = "sources", n = 10, every = 10)` is the top ten sources of each decade, `biblio_describe(M, every = 10)` the main information of each, and `biblio(M, every = 10)` adds both to the report.
+
+```r
+biblio_describe(M)                                   # the main information, with percentages
+biblio_top(M, what = "sources", n = 20)              # also authors, institutions, countries, keywords
+biblio_threshold(M, what = "sources", min_papers = c(1, 5, 10, 50))   # sources with at least n papers
+biblio_distribution(M, what = "authors")             # how many authors have 1, 2, 3 ... papers
+biblio_dominance(M, what = "authors")                # Gini, Herfindahl-Hirschman, top shares
+biblio_dominance(M, what = "sources", boot = 200, cores = 8)          # with bootstrap intervals
+biblio_trend(M)                                      # annual production
+biblio_trend(M, what = "keywords", n = 8)            # the top keywords by year, with rank and citations
+biblio_growth(M)                                     # growth rate and doubling time, with intervals
+biblio_collaboration(M)                              # collaboration indicators, in all and by year
+biblio_lotka(M)                                      # Lotka's law, regression and maximum likelihood
+biblio_bradford(M)                                   # Bradford's zones: the core sources
+biblio_hindex(M, what = "authors")                   # h-, g- and m-index
+biblio_dominance_factor(M, n = 10)                   # first-author dominance
+biblio_cited(M, n = 20)                              # the most cited papers
+biblio_countries(M, n = 20)                          # single- and multiple-country papers
+```
+
+| Verb | One row per | Main columns |
+|------|-------------|--------------|
+| `biblio_describe()` | figure | `measure`, `value`, `percent` |
+| `biblio_top()` | entry | `rank`, `name`, `papers`, `percent_papers`, `percent_total`, `cumulative_percent` |
+| `biblio_threshold()` | threshold | `min_papers`, `entries`, `percent_entries`, `papers`, `percent_total` |
+| `biblio_distribution()` | value | `value`, `count`, `percent`, `cumulative_percent`; second table `"summary"` |
+| `biblio_dominance()` | measure | `measure`, `value`, `conf_low`, `conf_high` |
+| `biblio_trend()` | year and entry | `year`, `name`, `papers`, `percent`, `rank`, `citations_per_paper` |
+| `biblio_growth()` | measure | `measure`, `value`, `conf_low`, `conf_high`; second table `"fitted"` |
+| `biblio_collaboration()` | period | `period`, `papers`, `degree_of_collaboration`, `collaboration_coefficient` |
+| `biblio_lotka()` | number of papers | `papers_written`, `authors`, `proportion`, `theoretical`, `fitted`; second table `"fit"` |
+| `biblio_bradford()` | source | `source`, `rank`, `papers`, `cumulative_papers`, `zone`; second tables `"zones"`, `"fit"` |
+| `biblio_hindex()` | author or source | `name`, `h_index`, `g_index`, `m_index`, `citations`, `papers` |
+| `biblio_dominance_factor()` | author | `author`, `dominance_factor`, `papers`, `first_authored` |
+| `biblio_cited()` | paper | `paper`, `doi`, `citations`, `citations_per_year`, `normalized_citations` |
+| `biblio_countries()` | country | `country`, `papers`, `share`, `scp`, `mcp`, `mcp_ratio`, `citations` |
+
+Every result prints, plots (`plot()`) and gives a plain data frame (`as.data.frame()`; a second table with `as.data.frame(x, what = "fit")`). `what = "countries"` and `biblio_countries()` need `AU1_CO` and `AU_CO`, which `bibliometrix::metaTagExtraction()` adds.
+
 ## AI Interpretation
 
 ### `pass()`

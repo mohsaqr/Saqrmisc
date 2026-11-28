@@ -15,3 +15,8 @@
 USAGE.md
 install.R
 ^\.mini-ci$
+^local_testing_and_equivalence$
+^tmp$
+^CHANGES\.md$
+^HANDOFF\.md$
+^LEARNINGS\.md$
