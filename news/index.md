@@ -1,5 +1,87 @@
 # Changelog
 
+## Saqrmisc 0.9.22
+
+### Descriptive bibliometrics: `biblio()` and the `biblio_*()` verbs
+
+[`biblio()`](https://pak.dynasite.org/Saqrmisc/reference/biblio.md)
+describes a bibliometrix data frame in one call; fourteen verbs give
+each table on its own. Every result is a tidy data frame with
+[`print()`](https://rdrr.io/r/base/print.html),
+[`summary()`](https://rdrr.io/r/base/summary.html),
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) and
+[`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html). The
+counts follow bibliometrix’s own rules, so its numbers are reproduced
+exactly (checked value by value against `biblioAnalysis()`,
+[`summary()`](https://rdrr.io/r/base/summary.html), `dominance()`,
+`lotka()`, `bradford()` and `Hindex()` of bibliometrix 5.5.0), and they
+run in seconds on millions of papers.
+
+- [`biblio()`](https://pak.dynasite.org/Saqrmisc/reference/biblio.md):
+  every table at once, the fields worked on side by side with `cores`.
+- Every verb takes `span`, the first and last year to describe
+  (`span = c(1980, 2025)`; `NA` leaves an end open).
+- `every` gives a table for each period of that many years, stacked
+  under a column `period` (`every = 10` for decades): in
+  [`biblio_top()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_top.md),
+  [`biblio_describe()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_describe.md),
+  [`biblio_threshold()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_threshold.md),
+  [`biblio_dominance()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_dominance.md),
+  [`biblio_distribution()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_distribution.md),
+  [`biblio_cited()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_cited.md),
+  [`biblio_countries()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_countries.md),
+  [`biblio_hindex()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_hindex.md),
+  [`biblio_dominance_factor()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_dominance_factor.md)
+  and
+  [`biblio()`](https://pak.dynasite.org/Saqrmisc/reference/biblio.md).
+- [`biblio_describe()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_describe.md):
+  the main information, with percentages.
+- [`biblio_top()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_top.md):
+  the most frequent sources, authors (with fractional counts),
+  institutions, countries, keywords or document types, with the share of
+  the papers and the cumulative share.
+- [`biblio_threshold()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_threshold.md):
+  how many sources, authors or keywords have at least n papers, and the
+  share they hold.
+- [`biblio_distribution()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_distribution.md):
+  papers per author, per source, citations per paper, with summary
+  statistics.
+- [`biblio_dominance()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_dominance.md):
+  concentration (Gini, Herfindahl-Hirschman, top shares, entries holding
+  half the papers), with bootstrap intervals on several cores (`boot`,
+  `cores`).
+- [`biblio_trend()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_trend.md):
+  the annual production, or the top entries by year with their rank and
+  citations per paper.
+- [`biblio_growth()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_growth.md):
+  yearly growth rate and doubling time with confidence intervals
+  (quasi-Poisson regression), beside bibliometrix’s compound rate and
+  the average annual growth rate.
+- [`biblio_collaboration()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_collaboration.md):
+  degree of collaboration, collaboration index, collaboration
+  coefficient and its modified form, in all and by year.
+- [`biblio_lotka()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_lotka.md):
+  Lotka’s law as bibliometrix fits it, plus the maximum-likelihood
+  exponent with an interval.
+- [`biblio_bradford()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_bradford.md):
+  Bradford’s zones and fit. One difference from bibliometrix 5.5.0: when
+  the core alone holds two thirds of the papers, the core stays zone 1.
+- [`biblio_hindex()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_hindex.md):
+  h-, g- and m-index of authors or sources.
+- [`biblio_dominance_factor()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_dominance_factor.md):
+  authors’ dominance factor.
+- [`biblio_cited()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_cited.md):
+  the most cited papers.
+- [`biblio_countries()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_countries.md):
+  corresponding authors’ countries with single- and multiple-country
+  papers and citations.
+- Two further differences from bibliometrix, both documented in the help
+  pages: a paper with no author list is left out of
+  [`biblio_collaboration()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_collaboration.md)
+  (not counted as single-authored), and
+  [`biblio_dominance_factor()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_dominance_factor.md)
+  gives counts, not `NA`, when an author list is missing.
+
 ## Saqrmisc 0.9.21
 
 - `output = "all"` is now the default of

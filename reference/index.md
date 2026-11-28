@@ -16,6 +16,43 @@
   : Clean author names by Scopus author ID
 - [`auto_describe()`](https://pak.dynasite.org/Saqrmisc/reference/auto_describe.md)
   : Automatically Generate Descriptive Statistics for All Variables
+- [`biblio()`](https://pak.dynasite.org/Saqrmisc/reference/biblio.md)
+  [`as.data.frame(`*`<saqr_biblio_report>`*`)`](https://pak.dynasite.org/Saqrmisc/reference/biblio.md)
+  [`summary(`*`<saqr_biblio_report>`*`)`](https://pak.dynasite.org/Saqrmisc/reference/biblio.md)
+  [`print(`*`<saqr_biblio_report>`*`)`](https://pak.dynasite.org/Saqrmisc/reference/biblio.md)
+  [`plot(`*`<saqr_biblio_report>`*`)`](https://pak.dynasite.org/Saqrmisc/reference/biblio.md)
+  : Describe a corpus: every descriptive table in one call
+- [`biblio_bradford()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_bradford.md)
+  : Bradford's law: the core sources
+- [`biblio_cited()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_cited.md)
+  : The most cited papers
+- [`biblio_collaboration()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_collaboration.md)
+  : Collaboration among authors, in all and by year
+- [`biblio_countries()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_countries.md)
+  : Corresponding authors' countries, with single- and multiple-country
+  papers
+- [`biblio_describe()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_describe.md)
+  : The main information about a corpus
+- [`biblio_distribution()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_distribution.md)
+  : How the papers are spread: papers per author, per source, citations
+  per paper
+- [`biblio_dominance()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_dominance.md)
+  : How concentrated the papers are among sources, authors or keywords
+- [`biblio_dominance_factor()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_dominance_factor.md)
+  : Authors' dominance factor
+- [`biblio_growth()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_growth.md)
+  : The growth of the annual production
+- [`biblio_hindex()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_hindex.md)
+  : h-, g- and m-index of authors or sources
+- [`biblio_lotka()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_lotka.md)
+  : Lotka's law of author productivity
+- [`biblio_threshold()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_threshold.md)
+  : How many sources, authors or keywords have at least n papers
+- [`biblio_top()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_top.md)
+  : The most frequent sources, authors, institutions, countries or
+  keywords
+- [`biblio_trend()`](https://pak.dynasite.org/Saqrmisc/reference/biblio_trend.md)
+  : Papers per year, in all or for the most frequent entries
 - [`categorical_table()`](https://pak.dynasite.org/Saqrmisc/reference/categorical_table.md)
   : Generate Publication-Ready Frequency Tables for Categorical
   Variables
@@ -115,6 +152,11 @@
   : Report on a checked keyword review sheet
 - [`review_sheet()`](https://pak.dynasite.org/Saqrmisc/reference/review_sheet.md)
   : Write a review sheet
+- [`as.data.frame(`*`<saqr_biblio>`*`)`](https://pak.dynasite.org/Saqrmisc/reference/saqr_biblio.md)
+  [`print(`*`<saqr_biblio>`*`)`](https://pak.dynasite.org/Saqrmisc/reference/saqr_biblio.md)
+  [`summary(`*`<saqr_biblio>`*`)`](https://pak.dynasite.org/Saqrmisc/reference/saqr_biblio.md)
+  [`plot(`*`<saqr_biblio>`*`)`](https://pak.dynasite.org/Saqrmisc/reference/saqr_biblio.md)
+  : Methods for descriptive bibliometric results
 - [`saqr_result()`](https://pak.dynasite.org/Saqrmisc/reference/saqr_result.md)
   : Create a saqr_result object
 - [`scale_vars()`](https://pak.dynasite.org/Saqrmisc/reference/scale_vars.md)

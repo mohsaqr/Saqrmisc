@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Saqrmisc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.22</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,47 @@
       <small>Source: <a href="https://github.com/mohsaqr/Saqrmisc/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.22" id="saqrmisc-0922">Saqrmisc 0.9.22<a class="anchor" aria-label="anchor" href="#saqrmisc-0922"></a></h2>
+<div class="section level3">
+<h3 id="descriptive-bibliometrics-biblio-and-the-biblio_-verbs-0-9-22">Descriptive bibliometrics: <code>biblio()</code> and the <code>biblio_*()</code> verbs<a class="anchor" aria-label="anchor" href="#descriptive-bibliometrics-biblio-and-the-biblio_-verbs-0-9-22"></a></h3>
+<p><code><a href="../reference/biblio.html">biblio()</a></code> describes a bibliometrix data frame in one call; fourteen verbs give each table on its own. Every result is a tidy data frame with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> and <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>. The counts follow bibliometrix’s own rules, so its numbers are reproduced exactly (checked value by value against <code>biblioAnalysis()</code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, <code>dominance()</code>, <code>lotka()</code>, <code>bradford()</code> and <code>Hindex()</code> of bibliometrix 5.5.0), and they run in seconds on millions of papers.</p>
+<ul><li>
+<code><a href="../reference/biblio.html">biblio()</a></code>: every table at once, the fields worked on side by side with <code>cores</code>.</li>
+<li>Every verb takes <code>span</code>, the first and last year to describe (<code>span = c(1980, 2025)</code>; <code>NA</code> leaves an end open).</li>
+<li>
+<code>every</code> gives a table for each period of that many years, stacked under a column <code>period</code> (<code>every = 10</code> for decades): in <code><a href="../reference/biblio_top.html">biblio_top()</a></code>, <code><a href="../reference/biblio_describe.html">biblio_describe()</a></code>, <code><a href="../reference/biblio_threshold.html">biblio_threshold()</a></code>, <code><a href="../reference/biblio_dominance.html">biblio_dominance()</a></code>, <code><a href="../reference/biblio_distribution.html">biblio_distribution()</a></code>, <code><a href="../reference/biblio_cited.html">biblio_cited()</a></code>, <code><a href="../reference/biblio_countries.html">biblio_countries()</a></code>, <code><a href="../reference/biblio_hindex.html">biblio_hindex()</a></code>, <code><a href="../reference/biblio_dominance_factor.html">biblio_dominance_factor()</a></code> and <code><a href="../reference/biblio.html">biblio()</a></code>.</li>
+<li>
+<code><a href="../reference/biblio_describe.html">biblio_describe()</a></code>: the main information, with percentages.</li>
+<li>
+<code><a href="../reference/biblio_top.html">biblio_top()</a></code>: the most frequent sources, authors (with fractional counts), institutions, countries, keywords or document types, with the share of the papers and the cumulative share.</li>
+<li>
+<code><a href="../reference/biblio_threshold.html">biblio_threshold()</a></code>: how many sources, authors or keywords have at least n papers, and the share they hold.</li>
+<li>
+<code><a href="../reference/biblio_distribution.html">biblio_distribution()</a></code>: papers per author, per source, citations per paper, with summary statistics.</li>
+<li>
+<code><a href="../reference/biblio_dominance.html">biblio_dominance()</a></code>: concentration (Gini, Herfindahl-Hirschman, top shares, entries holding half the papers), with bootstrap intervals on several cores (<code>boot</code>, <code>cores</code>).</li>
+<li>
+<code><a href="../reference/biblio_trend.html">biblio_trend()</a></code>: the annual production, or the top entries by year with their rank and citations per paper.</li>
+<li>
+<code><a href="../reference/biblio_growth.html">biblio_growth()</a></code>: yearly growth rate and doubling time with confidence intervals (quasi-Poisson regression), beside bibliometrix’s compound rate and the average annual growth rate.</li>
+<li>
+<code><a href="../reference/biblio_collaboration.html">biblio_collaboration()</a></code>: degree of collaboration, collaboration index, collaboration coefficient and its modified form, in all and by year.</li>
+<li>
+<code><a href="../reference/biblio_lotka.html">biblio_lotka()</a></code>: Lotka’s law as bibliometrix fits it, plus the maximum-likelihood exponent with an interval.</li>
+<li>
+<code><a href="../reference/biblio_bradford.html">biblio_bradford()</a></code>: Bradford’s zones and fit. One difference from bibliometrix 5.5.0: when the core alone holds two thirds of the papers, the core stays zone 1.</li>
+<li>
+<code><a href="../reference/biblio_hindex.html">biblio_hindex()</a></code>: h-, g- and m-index of authors or sources.</li>
+<li>
+<code><a href="../reference/biblio_dominance_factor.html">biblio_dominance_factor()</a></code>: authors’ dominance factor.</li>
+<li>
+<code><a href="../reference/biblio_cited.html">biblio_cited()</a></code>: the most cited papers.</li>
+<li>
+<code><a href="../reference/biblio_countries.html">biblio_countries()</a></code>: corresponding authors’ countries with single- and multiple-country papers and citations.</li>
+<li>Two further differences from bibliometrix, both documented in the help pages: a paper with no author list is left out of <code><a href="../reference/biblio_collaboration.html">biblio_collaboration()</a></code> (not counted as single-authored), and <code><a href="../reference/biblio_dominance_factor.html">biblio_dominance_factor()</a></code> gives counts, not <code>NA</code>, when an author list is missing.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.21" id="saqrmisc-0921">Saqrmisc 0.9.21<a class="anchor" aria-label="anchor" href="#saqrmisc-0921"></a></h2>
 <ul><li>

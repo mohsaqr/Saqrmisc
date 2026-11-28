@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">Saqrmisc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.22</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -1020,6 +1020,148 @@
 </ul>
 <hr>
 </div>
+<div class="section level3">
+<h3 id="descriptive-bibliometrics-biblio-and-the-biblio_-verbs">Descriptive bibliometrics: <code>biblio()</code> and the <code>biblio_*()</code> verbs<a class="anchor" aria-label="anchor" href="#descriptive-bibliometrics-biblio-and-the-biblio_-verbs"></a>
+</h3>
+<p><code><a href="reference/biblio.html">biblio()</a></code> describes a bibliometrix data frame in one call and returns every table; each table also has its own verb. The counts follow bibliometrix’s own rules, so the numbers are those of <code>biblioAnalysis()</code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, <code>dominance()</code>, <code>lotka()</code>, <code>bradford()</code> and <code>Hindex()</code>, and they take seconds on millions of papers.</p>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">report</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/biblio.html">biblio</a></span><span class="op">(</span><span class="va">M</span>, cores <span class="op">=</span> <span class="fl">8</span><span class="op">)</span>                       <span class="co"># every table; fields worked on side by side</span></span>
+<span><span class="va">report</span>                                               <span class="co"># lists the tables</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">report</span>, what <span class="op">=</span> <span class="st">"top_sources"</span><span class="op">)</span>          <span class="co"># one table as a plain data frame</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">report</span>, what <span class="op">=</span> <span class="st">"bradford"</span><span class="op">)</span>                      <span class="co"># its figure</span></span></code></pre></div>
+<p>Every verb takes <code>span</code>, the years to describe: <code>biblio(M, span = c(1980, 2025))</code>, or <code>c(2000, NA)</code> for an open end.</p>
+<p><code>every</code> gives the same table for each period, stacked under a column <code>period</code>: <code>biblio_top(M, what = "sources", n = 10, every = 10)</code> is the top ten sources of each decade, <code>biblio_describe(M, every = 10)</code> the main information of each, and <code>biblio(M, every = 10)</code> adds both to the report.</p>
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/biblio_describe.html">biblio_describe</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span>                                   <span class="co"># the main information, with percentages</span></span>
+<span><span class="fu"><a href="reference/biblio_top.html">biblio_top</a></span><span class="op">(</span><span class="va">M</span>, what <span class="op">=</span> <span class="st">"sources"</span>, n <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>              <span class="co"># also authors, institutions, countries, keywords</span></span>
+<span><span class="fu"><a href="reference/biblio_threshold.html">biblio_threshold</a></span><span class="op">(</span><span class="va">M</span>, what <span class="op">=</span> <span class="st">"sources"</span>, min_papers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">50</span><span class="op">)</span><span class="op">)</span>   <span class="co"># sources with at least n papers</span></span>
+<span><span class="fu"><a href="reference/biblio_distribution.html">biblio_distribution</a></span><span class="op">(</span><span class="va">M</span>, what <span class="op">=</span> <span class="st">"authors"</span><span class="op">)</span>             <span class="co"># how many authors have 1, 2, 3 ... papers</span></span>
+<span><span class="fu"><a href="reference/biblio_dominance.html">biblio_dominance</a></span><span class="op">(</span><span class="va">M</span>, what <span class="op">=</span> <span class="st">"authors"</span><span class="op">)</span>                <span class="co"># Gini, Herfindahl-Hirschman, top shares</span></span>
+<span><span class="fu"><a href="reference/biblio_dominance.html">biblio_dominance</a></span><span class="op">(</span><span class="va">M</span>, what <span class="op">=</span> <span class="st">"sources"</span>, boot <span class="op">=</span> <span class="fl">200</span>, cores <span class="op">=</span> <span class="fl">8</span><span class="op">)</span>          <span class="co"># with bootstrap intervals</span></span>
+<span><span class="fu"><a href="reference/biblio_trend.html">biblio_trend</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span>                                      <span class="co"># annual production</span></span>
+<span><span class="fu"><a href="reference/biblio_trend.html">biblio_trend</a></span><span class="op">(</span><span class="va">M</span>, what <span class="op">=</span> <span class="st">"keywords"</span>, n <span class="op">=</span> <span class="fl">8</span><span class="op">)</span>            <span class="co"># the top keywords by year, with rank and citations</span></span>
+<span><span class="fu"><a href="reference/biblio_growth.html">biblio_growth</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span>                                     <span class="co"># growth rate and doubling time, with intervals</span></span>
+<span><span class="fu"><a href="reference/biblio_collaboration.html">biblio_collaboration</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span>                              <span class="co"># collaboration indicators, in all and by year</span></span>
+<span><span class="fu"><a href="reference/biblio_lotka.html">biblio_lotka</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span>                                      <span class="co"># Lotka's law, regression and maximum likelihood</span></span>
+<span><span class="fu"><a href="reference/biblio_bradford.html">biblio_bradford</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span>                                   <span class="co"># Bradford's zones: the core sources</span></span>
+<span><span class="fu"><a href="reference/biblio_hindex.html">biblio_hindex</a></span><span class="op">(</span><span class="va">M</span>, what <span class="op">=</span> <span class="st">"authors"</span><span class="op">)</span>                   <span class="co"># h-, g- and m-index</span></span>
+<span><span class="fu"><a href="reference/biblio_dominance_factor.html">biblio_dominance_factor</a></span><span class="op">(</span><span class="va">M</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>                   <span class="co"># first-author dominance</span></span>
+<span><span class="fu"><a href="reference/biblio_cited.html">biblio_cited</a></span><span class="op">(</span><span class="va">M</span>, n <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>                              <span class="co"># the most cited papers</span></span>
+<span><span class="fu"><a href="reference/biblio_countries.html">biblio_countries</a></span><span class="op">(</span><span class="va">M</span>, n <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>                          <span class="co"># single- and multiple-country papers</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="18%">
+<col width="39%">
+<col width="42%">
+</colgroup>
+<thead><tr>
+<th>Verb</th>
+<th>One row per</th>
+<th>Main columns</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code><a href="reference/biblio_describe.html">biblio_describe()</a></code></td>
+<td>figure</td>
+<td>
+<code>measure</code>, <code>value</code>, <code>percent</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_top.html">biblio_top()</a></code></td>
+<td>entry</td>
+<td>
+<code>rank</code>, <code>name</code>, <code>papers</code>, <code>percent_papers</code>, <code>percent_total</code>, <code>cumulative_percent</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_threshold.html">biblio_threshold()</a></code></td>
+<td>threshold</td>
+<td>
+<code>min_papers</code>, <code>entries</code>, <code>percent_entries</code>, <code>papers</code>, <code>percent_total</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_distribution.html">biblio_distribution()</a></code></td>
+<td>value</td>
+<td>
+<code>value</code>, <code>count</code>, <code>percent</code>, <code>cumulative_percent</code>; second table <code>"summary"</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_dominance.html">biblio_dominance()</a></code></td>
+<td>measure</td>
+<td>
+<code>measure</code>, <code>value</code>, <code>conf_low</code>, <code>conf_high</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_trend.html">biblio_trend()</a></code></td>
+<td>year and entry</td>
+<td>
+<code>year</code>, <code>name</code>, <code>papers</code>, <code>percent</code>, <code>rank</code>, <code>citations_per_paper</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_growth.html">biblio_growth()</a></code></td>
+<td>measure</td>
+<td>
+<code>measure</code>, <code>value</code>, <code>conf_low</code>, <code>conf_high</code>; second table <code>"fitted"</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_collaboration.html">biblio_collaboration()</a></code></td>
+<td>period</td>
+<td>
+<code>period</code>, <code>papers</code>, <code>degree_of_collaboration</code>, <code>collaboration_coefficient</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_lotka.html">biblio_lotka()</a></code></td>
+<td>number of papers</td>
+<td>
+<code>papers_written</code>, <code>authors</code>, <code>proportion</code>, <code>theoretical</code>, <code>fitted</code>; second table <code>"fit"</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_bradford.html">biblio_bradford()</a></code></td>
+<td>source</td>
+<td>
+<code>source</code>, <code>rank</code>, <code>papers</code>, <code>cumulative_papers</code>, <code>zone</code>; second tables <code>"zones"</code>, <code>"fit"</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_hindex.html">biblio_hindex()</a></code></td>
+<td>author or source</td>
+<td>
+<code>name</code>, <code>h_index</code>, <code>g_index</code>, <code>m_index</code>, <code>citations</code>, <code>papers</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_dominance_factor.html">biblio_dominance_factor()</a></code></td>
+<td>author</td>
+<td>
+<code>author</code>, <code>dominance_factor</code>, <code>papers</code>, <code>first_authored</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_cited.html">biblio_cited()</a></code></td>
+<td>paper</td>
+<td>
+<code>paper</code>, <code>doi</code>, <code>citations</code>, <code>citations_per_year</code>, <code>normalized_citations</code>
+</td>
+</tr>
+<tr>
+<td><code><a href="reference/biblio_countries.html">biblio_countries()</a></code></td>
+<td>country</td>
+<td>
+<code>country</code>, <code>papers</code>, <code>share</code>, <code>scp</code>, <code>mcp</code>, <code>mcp_ratio</code>, <code>citations</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Every result prints, plots (<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>) and gives a plain data frame (<code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>; a second table with <code>as.data.frame(x, what = "fit")</code>). <code>what = "countries"</code> and <code><a href="reference/biblio_countries.html">biblio_countries()</a></code> need <code>AU1_CO</code> and <code>AU_CO</code>, which <code>bibliometrix::metaTagExtraction()</code> adds.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="ai-interpretation">AI Interpretation<a class="anchor" aria-label="anchor" href="#ai-interpretation"></a>
@@ -1029,7 +1171,7 @@
 <code>pass()</code><a class="anchor" aria-label="anchor" href="#pass"></a>
 </h3>
 <p>Pipe any R output to an AI model for scientific interpretation.</p>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/pass.html">pass</a></span><span class="op">(</span><span class="va">result</span>, action <span class="op">=</span> <span class="st">"interpret"</span>, style <span class="op">=</span> <span class="st">"scientific"</span>, output <span class="op">=</span> <span class="st">"text"</span>,</span>
 <span>     provider <span class="op">=</span> <span class="st">"openai"</span>, model <span class="op">=</span> <span class="cn">NULL</span>, context <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>     system_message <span class="op">=</span> <span class="cn">NULL</span>, prompt <span class="op">=</span> <span class="cn">NULL</span>, base_url <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
@@ -1074,13 +1216,13 @@
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/t.test.html" class="external-link">t.test</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">am</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/pass.html">pass</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/pass.html">pass</a></span><span class="op">(</span>action <span class="op">=</span> <span class="st">"write"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level4">
 <h4 id="api-key-setup">API Key Setup<a class="anchor" aria-label="anchor" href="#api-key-setup"></a>
 </h4>
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/set_openai_key.html">set_openai_key</a></span><span class="op">(</span><span class="st">"sk-..."</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/set_claude_key.html">set_claude_key</a></span><span class="op">(</span><span class="st">"sk-ant-..."</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/set_gemini_key.html">set_gemini_key</a></span><span class="op">(</span><span class="st">"AIza..."</span><span class="op">)</span></span>

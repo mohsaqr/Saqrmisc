@@ -186,7 +186,7 @@ institutions_clean(papers, openalex = FALSE)
 sheet <- tempfile(fileext = ".csv")
 unchanged <- institutions_clean(papers, level = "all", decisions = sheet, min_papers = 1,
                                 openalex = FALSE)
-#> file1e525e9231c4.csv: 3 groups and single institutions, 1 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file1e525e9231c4.csv"). A prompt for a model is in file1e525e9231c4_prompt.txt.
+#> file1e535a451437.csv: 3 groups and single institutions, 1 confirmed merges and 0 to check, institutions in 1 or more papers. Nothing is merged yet: add a column `merge` (yes or no), then institutions_merge(data, decisions = "file1e535a451437.csv"). A prompt for a model is in file1e535a451437_prompt.txt.
 utils::read.csv(sheet)
 #>   group                          name                   institution
 #> 1     1           UNIVERSITY OF TURKU           UNIVERSITY-OF-TURKU
